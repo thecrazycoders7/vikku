@@ -32,7 +32,7 @@
 .v3d .logo .hl{color:var(--orange)}
 .v3d .nav{display:flex;align-items:center;gap:18px}
 .v3d .nav-links{display:flex;align-items:center;gap:18px}
-.v3d .nav-link{display:inline-flex;align-items:center;gap:4px;padding:6px 0;background:none;border:0;font:inherit;font-size:14px;font-weight:500;color:var(--muted);text-decoration:none;cursor:pointer}
+.v3d .nav-link{display:inline-flex;align-items:center;gap:4px;padding:6px 0;white-space:nowrap;background:none;border:0;font:inherit;font-size:14px;font-weight:500;color:var(--muted);text-decoration:none;cursor:pointer}
 .v3d .nav-link:hover,.v3d .nav-link[aria-expanded="true"]{color:var(--ink)}
 .v3d .tools{position:relative}
 .v3d .tools-menu{position:absolute;top:100%;left:50%;transform:translateX(-50%);padding-top:10px;min-width:240px}
@@ -144,7 +144,8 @@
 .v3d .contact-line a{color:var(--ink);font-weight:700;text-decoration-color:var(--orange);text-underline-offset:3px}
 
 
-@media (max-width:900px){
+/* 1100px: with the Case studies menu, the desktop links no longer fit below this width. */
+@media (max-width:1100px){
   .v3d .nav-links,.v3d .nav .auth{display:none}
   .v3d .menu-btn{display:inline-flex}
 }
@@ -382,3 +383,4 @@
 .v3d .pp-note{font-style:normal;font-size:13px;color:var(--orange-deep)}
 @media (max-width:860px){.v3d .pp-featured{grid-template-columns:1fr;padding:20px}.v3d .pp-studies,.v3d .pp-grid-2{grid-template-columns:1fr}}
 .v3d .pp-panel[hidden]{display:none}
+.v3d .pp-studies small{padding:0 6px;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--orange-deep)}

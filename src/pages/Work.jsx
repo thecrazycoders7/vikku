@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import SiteNav, { BookButton, WhatsAppButton } from '../components/SiteNav'
 import Footer from '../components/Footer'
 import Seo from '../components/Seo'
-import { AI_PRODUCTS, CLIENT_WORK, TESTIMONIALS } from '../data/company'
+import { AI_PRODUCTS, CASE_STUDIES, CLIENT_WORK, TESTIMONIALS } from '../data/company'
 import './home3d.css'
 
 const DESCRIPTION = "Vikku Labs' work: AI products running in production and software built for businesses in India and the USA, with a full case study and client testimonials."
@@ -15,12 +15,7 @@ const JSON_LD = {
   description: DESCRIPTION,
 }
 
-// Product case studies, each with a screenshot from its own page.
-const PRODUCT_STUDIES = [
-  { name: 'Restaurant management system', desc: 'Billing, kitchen display, recipes and food cost, stock, delivery and online ordering for Indian restaurants.', to: '/products/restaurant-management-system', img: '/products/restaurant-management-system/dashboard.webp', alt: 'Restaurant dashboard with sales, orders and food cost' },
-  { name: 'School management system', desc: 'Admissions, attendance, exams, fees, transport, staff and parents for schools with one or more campuses.', to: '/products/school-management-system', img: '/products/school-management-system/overview.webp', alt: 'School overview dashboard with students, attendance and fees' },
-  { name: 'Harsha Farms', desc: 'A dairy subscription and delivery app for customers, delivery partners, vendors and administrators.', to: '/products/harsha-farms', img: '/products/harsha-farms/home.webp', alt: "Harsha Farms customer home with today's delivery", phone: true },
-]
+const PRODUCT_STUDIES = CASE_STUDIES.filter(c => c.kind === 'Product')
 
 export default function Work() {
   return (

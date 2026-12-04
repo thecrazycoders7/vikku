@@ -5,6 +5,7 @@ import SiteNav, { BookButton, WhatsAppButton } from './SiteNav'
 import Footer from './Footer'
 import Seo from './Seo'
 import DemoRequest from './DemoRequest'
+import { CASE_STUDIES } from '../data/company'
 import '../pages/home3d.css'
 
 // Product page in a SaaS-landing structure: hero with a big screenshot, module tabs, a module
@@ -215,6 +216,23 @@ export default function ProductLayout({ seo, crumb, parent = { to: '/products', 
             </div>
           </section>
         )}
+
+        <section className="svc-section">
+          <h2>More case <em>studies</em></h2>
+          <ul className="pp-studies">
+            {CASE_STUDIES.filter(c => c.to !== seo.path).map(c => (
+              <li key={c.to}>
+                <Link to={c.to} onClick={() => scrollTo(0, 0)}>
+                  <div className={c.phone ? 'pp-thumb phone' : 'pp-thumb'}><img src={c.img} alt={c.alt} loading="lazy" /></div>
+                  <small>{c.kind}</small>
+                  <strong>{c.name}</strong>
+                  <span>{c.desc}</span>
+                  <em className="try">Read the case study</em>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
 
         <section className="svc-cta">
           <h2>{closing.title}</h2>
