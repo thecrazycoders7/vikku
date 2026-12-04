@@ -5,6 +5,7 @@ import { useAuth } from '../contexts/AuthContext'
 import { CAL_ATTRS } from '../lib/cal'
 import { toolLinks } from './Navbar'
 import { servicePages } from '../data/servicePages'
+import { CASE_STUDIES } from '../data/company'
 import { trackEvent } from '../utils/analytics'
 import '../pages/home3d.css'
 
@@ -15,6 +16,7 @@ const WHATSAPP_NUMBER = '919393979892'
 const WHATSAPP_TEXT = "Hi Vikku Labs, I'd like to talk about automating part of my business."
 
 const serviceLinks = servicePages.map(({ slug, navLabel }) => ({ label: navLabel, path: `/${slug}` }))
+const caseLinks = [...CASE_STUDIES.map(({ name, to }) => ({ label: name, path: to })), { label: 'All work', path: '/work' }]
 
 export function BookButton({ className = '', short = 'Book a call', location }) {
   return (
@@ -54,7 +56,7 @@ function Dropdown({ label, items, open, setOpen, go }) {
 export default function SiteNav() {
   const navigate = useNavigate()
   const { user, signOut } = useAuth()
-  const [open, setOpen] = useState(null) // 'services' | 'tools' | null
+  const [open, setOpen] = useState(null) // 'cases' | 'services' | 'tools' | null
   const [menuOpen, setMenuOpen] = useState(false)
 
   useEffect(() => {
@@ -85,6 +87,7 @@ export default function SiteNav() {
           <nav className="nav" aria-label="Main">
             <div className="nav-links">
               <a className="nav-link" href="/products">Products</a>
+              <Dropdown label="Case studies" items={caseLinks} open={open === 'cases'} setOpen={toggle('cases')} go={go} />
               <a className="nav-link" href="/blog">Blog</a>
               <Dropdown label="Services" items={serviceLinks} open={open === 'services'} setOpen={toggle('services')} go={go} />
               <a className="nav-link" href="/about">About</a>
@@ -106,6 +109,8 @@ export default function SiteNav() {
           <a className="menu-item" href="/blog" onClick={() => setMenuOpen(false)}>Blog</a>
           <a className="menu-item" href="/about" onClick={() => setMenuOpen(false)}>About</a>
           <a className="menu-item" href="/#contact" onClick={() => setMenuOpen(false)}>Contact</a>
+          <p className="label">Case studies</p>
+          {caseLinks.map(({ label, path }) => <button key={path} type="button" className="menu-item" onClick={() => go(path)}>{label}</button>)}
           <p className="label">Services</p>
           {serviceLinks.map(({ label, path }) => <button key={path} type="button" className="menu-item" onClick={() => go(path)}>{label}</button>)}
           <p className="label">Free tools</p>

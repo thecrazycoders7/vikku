@@ -1,10 +1,7 @@
 import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import SiteNav, { BookButton, WhatsAppButton } from '../components/SiteNav'
-import Footer from '../components/Footer'
-import Seo from '../components/Seo'
+import ProductLayout from '../components/ProductLayout'
 import { JOBLY_PORTALS } from '../data/joblyPortals'
-import './home3d.css'
 
 const SITE = 'https://www.vikku.in'
 const PATH = '/work/jobly-solutions'
@@ -37,7 +34,6 @@ const STACK = [
 ]
 
 const JSON_LD = {
-  '@context': 'https://schema.org',
   '@type': 'Article',
   headline: 'Jobly Solutions: from WhatsApp and Excel to one staffing platform',
   description: DESCRIPTION,
@@ -60,10 +56,10 @@ function PortalTabs() {
   }
   return (
     <>
-      <div className="cs-tabs" role="tablist" aria-label="The five portals" onKeyDown={onKey}>
+      <div className="pp-tabs" role="tablist" aria-label="The five portals" onKeyDown={onKey}>
         {JOBLY_PORTALS.map((p, i) => (
           <button key={p.id} type="button" role="tab" id={`tab-${p.id}`} aria-selected={i === active} aria-controls={`panel-${p.id}`}
-            tabIndex={i === active ? 0 : -1} ref={el => { tabs.current[i] = el }} onClick={() => setActive(i)}>
+            tabIndex={i === active ? 0 : -1} className={i === active ? 'on' : ''} ref={el => { tabs.current[i] = el }} onClick={() => setActive(i)}>
             {p.name}
           </button>
         ))}
@@ -94,102 +90,106 @@ function PortalTabs() {
   )
 }
 
+const SEO = {
+  title: 'Jobly Solutions Case Study | Vikku Labs',
+  description: DESCRIPTION,
+  path: PATH,
+  image: `${SITE}/case-studies/jobly/admin-dashboard.webp`,
+  jsonLd: JSON_LD,
+}
+
+const HERO = {
+  eyebrow: 'Case study · Recruitment and staffing',
+  title: <>From WhatsApp and Excel to <em>one staffing platform</em></>,
+  lead: <><a href="https://www.joblysolutions.com/" target="_blank" rel="noopener noreferrer">Jobly Solutions</a> is a US staffing company. Vikku Labs moved its day-to-day operations out of group chats and spreadsheets and into a single platform that covers the whole consultant lifecycle, from onboarding to the paid invoice.</>,
+  secondary: { href: '#built', label: 'See what we built' },
+  facts: [
+    { value: '5', label: 'portals' },
+    { value: '6', label: 'roles' },
+    { value: '70+', label: 'screens' },
+    { value: '48', label: 'database tables' },
+  ],
+  img: '/case-studies/jobly/admin-dashboard.webp',
+  alt: 'Admin system overview with employee, client, project, revenue and approval totals above revenue and hiring charts',
+  w: 1600,
+  h: 1000,
+}
+
+const INTRO = [
+  {
+    id: 'glance',
+    title: <>At a <em>glance</em></>,
+    cards: AT_A_GLANCE.map(f => ({ title: f.label, desc: f.value })),
+  },
+  {
+    id: 'challenge',
+    title: <>The <em>challenge</em></>,
+    paras: [
+      'A staffing company runs on detail. Every consultant comes with a client assignment, weekly hours, an invoice to raise and, often, a visa with an expiry date. At Jobly, that work lived in WhatsApp groups and Excel sheets.',
+      'That setup leaves no single current version of anything. Information sits in chat threads, spreadsheets get copied between people, and each team has its own picture of the same consultant. Jobly needed one place for all of it.',
+    ],
+  },
+  <section className="svc-section" id="built" key="built">
+    <h2>What we <em>built</em></h2>
+    <p className="lead">Five portals on one shared record, with a dedicated workspace for each role. Access is enforced on the server, so each person sees only what their job needs. Pick a portal to see its screens.</p>
+    <PortalTabs />
+    <p className="note">Screens are from a demo build with sample data, so they show Vikku's branding and made-up people, clients and amounts. No real Jobly employee or client data appears on this page.</p>
+  </section>,
+]
+
+const STORY = [
+  { id: 'flows', title: <>How the work <em>flows now</em></>, cards: WORKFLOWS },
+  {
+    id: 'real-use',
+    title: <>Built for <em>real use</em></>,
+    paras: [
+      'The platform kept growing after launch. Legal review, an org chart and overdue invoice digests were all added along the way, in small updates.',
+      'In September 2026 we moved the platform onto AWS, including its production data, logins and documents.',
+    ],
+    cards: SCOPE.map(({ title, desc }) => ({ title, desc })),
+  },
+  <section className="svc-section" key="stack">
+    <h2>What we built it <em>with</em></h2>
+    <div className="stack">
+      {STACK.map(s => <p key={s.label}><b>{s.label}</b>{s.items}</p>)}
+    </div>
+    <p className="proof">Planning something similar? Try our free <Link to="/tools/project-estimator">Project Estimator</Link>.</p>
+  </section>,
+]
+
+const PROOF = {
+  title: <>The <em>result</em></>,
+  lead: 'Jobly replaced its Excel and WhatsApp workflows with one central app, and its teams now work from the same record.',
+  quotes: [{ quote: 'Vikku took our entire staffing workflow from WhatsApp groups and Excel sheets into a proper platform.', name: 'Jagan', role: 'Director, Jobly Solutions' }],
+}
+
+const BAND = {
+  title: <>Still running on <em>WhatsApp and Excel?</em></>,
+  text: "Tell us how your team works today, and we'll show you what a single platform could look like.",
+}
+
+const RELATED = [
+  { to: '/blog/running-business-on-whatsapp', title: 'The hidden cost of running on WhatsApp', desc: 'Why WhatsApp fails as a filing cabinet, and how to keep records safe.' },
+  { to: '/blog/excel-is-not-a-system', title: 'Excel is not a system', desc: 'Five signs you have outgrown spreadsheets, and what to move to.' },
+  { to: '/blog/custom-software-vs-off-the-shelf', title: 'Custom or off-the-shelf: how to decide', desc: 'Build your edge, buy the rest, with examples for small businesses.' },
+]
+
+const FAQS = [
+  { q: 'What did Vikku Labs build for Jobly Solutions?', a: 'A workforce management platform with five portals, for Admin, HR, Operations, Finance and Employees, plus Legal review, all working from one shared record.' },
+  { q: 'What does the platform cover?', a: 'Onboarding, I-9 and visa compliance, immigration cases, timesheets and approvals, invoicing and payment tracking, documents with expiry alerts, leave and reports.' },
+  { q: 'What is it built with?', a: 'React, TypeScript and Tailwind CSS on the frontend, Node.js, Express and PostgreSQL on the backend, running on AWS Lambda, RDS, Cognito and S3.' },
+  { q: "Does this page show Jobly's real data?", a: "No. The screens are from a demo build with sample data, so they show Vikku's branding and made-up people, clients and amounts." },
+  { q: 'Can you build something like this for my company?', a: 'Yes. Book a free consultation, tell us how your team works today, and we will show you what a single platform could look like.' },
+]
+
+const CLOSING = {
+  title: <>Still running on <em>WhatsApp and Excel?</em></>,
+  text: "Book a free consultation. Tell us how your team works today, and we'll show you what a single platform could look like.",
+}
+
 export default function CaseStudyJobly() {
   return (
-    <div className="v3d svc">
-      <Seo title="Jobly Solutions Case Study | Vikku Labs" description={DESCRIPTION} canonical={PATH} jsonLd={JSON_LD} />
-      <SiteNav />
-      <WhatsAppButton />
-
-      <main className="svc-main">
-        <header className="svc-hero">
-          <nav className="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/work">Work</a><span>/</span><span>Jobly Solutions</span></nav>
-          <p className="eyebrow">Case study · Recruitment and staffing</p>
-          <h1>From WhatsApp and Excel to <em>one staffing platform</em></h1>
-          <p className="lead">
-            <a href="https://www.joblysolutions.com/" target="_blank" rel="noopener noreferrer">Jobly Solutions</a> is a US staffing company.
-            Vikku Labs moved its day-to-day operations out of group chats and spreadsheets and into a single platform that covers the whole
-            consultant lifecycle, from onboarding to the paid invoice.
-          </p>
-          <div className="ctas">
-            <BookButton short="Book a free consultation" location="case-jobly" />
-            <a className="btn btn-ghost" href="#built">See what we built</a>
-          </div>
-        </header>
-
-        <section className="svc-section">
-          <ul className="cards">
-            {AT_A_GLANCE.map(f => <li key={f.label}><span>{f.label}</span><strong>{f.value}</strong></li>)}
-          </ul>
-        </section>
-
-        <section className="svc-section">
-          <h2>The <em>challenge</em></h2>
-          <p className="lead">
-            A staffing company runs on detail. Every consultant comes with a client assignment, weekly hours, an invoice to raise and,
-            often, a visa with an expiry date. At Jobly, that work lived in WhatsApp groups and Excel sheets.
-          </p>
-          <p className="lead">
-            That setup leaves no single current version of anything. Information sits in chat threads, spreadsheets get copied between
-            people, and each team has its own picture of the same consultant. Jobly needed one place for all of it.
-          </p>
-        </section>
-
-        <section className="svc-section" id="built">
-          <h2>What we <em>built</em></h2>
-          <p className="lead">Five portals on one shared record, with a dedicated workspace for each role. Access is enforced on the server, so each person sees only what their job needs. Pick a portal to see its screens.</p>
-          <PortalTabs />
-          <p className="note">Screens are from a demo build with sample data, so they show Vikku's branding and made-up people, clients and amounts. No real Jobly employee or client data appears on this page.</p>
-        </section>
-
-        <section className="svc-section">
-          <h2>How the work <em>flows now</em></h2>
-          <ul className="cards">
-            {WORKFLOWS.map(w => <li key={w.title}><strong>{w.title}</strong><span>{w.desc}</span></li>)}
-          </ul>
-        </section>
-
-        <section className="svc-section">
-          <h2>Built for <em>real use</em></h2>
-          <p className="lead">
-            The platform kept growing after launch. Legal review, an org chart and overdue invoice digests were all added along the way,
-            in small updates.
-          </p>
-          <p className="lead">
-            In September 2026 we moved the platform onto AWS, including its production data, logins and documents.
-          </p>
-          <ul className="cards">
-            {SCOPE.map(s => <li key={s.title} className={s.full ? 'full' : undefined}><strong>{s.title}</strong><span>{s.desc}</span></li>)}
-          </ul>
-        </section>
-
-        <section className="svc-section">
-          <h2>The <em>result</em></h2>
-          <p className="lead">Jobly replaced its Excel and WhatsApp workflows with one central app, and its teams now work from the same record.</p>
-          <div className="quotes">
-            <figure>
-              <blockquote>“Vikku took our entire staffing workflow from WhatsApp groups and Excel sheets into a proper platform.”</blockquote>
-              <figcaption><strong>Jagan</strong> · Director, Jobly Solutions</figcaption>
-            </figure>
-          </div>
-        </section>
-
-        <section className="svc-section">
-          <h2>What we built it <em>with</em></h2>
-          <div className="stack">
-            {STACK.map(s => <p key={s.label}><b>{s.label}</b>{s.items}</p>)}
-          </div>
-          <p className="proof">Planning something similar? Try our free <Link to="/tools/project-estimator">Project Estimator</Link>.</p>
-        </section>
-
-        <section className="svc-cta">
-          <h2>Still running on <em>WhatsApp and Excel?</em></h2>
-          <p>Book a free consultation. Tell us how your team works today, and we'll show you what a single platform could look like.</p>
-          <div className="ctas"><BookButton short="Book a free consultation" location="case-jobly-footer" /></div>
-        </section>
-      </main>
-
-      <div className="v3d-footer"><Footer /></div>
-    </div>
+    <ProductLayout seo={SEO} crumb="Jobly Solutions" parent={{ to: '/work', label: 'Work' }} cta="case-jobly"
+      hero={HERO} intro={INTRO} story={STORY} proof={PROOF} band={BAND} related={RELATED} faqs={FAQS} closing={CLOSING} />
   )
 }
