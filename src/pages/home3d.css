@@ -36,17 +36,39 @@
 .v3d .nav-link:hover,.v3d .nav-link[aria-expanded="true"]{color:var(--ink)}
 .v3d .tools{position:relative}
 .v3d .tools-menu{position:absolute;top:100%;left:50%;transform:translateX(-50%);padding-top:10px;min-width:240px}
-.v3d .tools-menu div{display:flex;flex-direction:column;padding:6px;background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 12px 32px rgba(26,22,18,.12)}
-.v3d .menu-item{display:block;width:100%;padding:9px 12px;background:none;border:0;border-radius:6px;font:inherit;font-size:14px;text-align:left;color:var(--ink);cursor:pointer}
-.v3d .menu-item:hover{background:var(--orange-soft)}
+.v3d .mega{display:grid;gap:4px 16px;padding:10px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 16px 40px rgba(26,22,18,.14)}
+.v3d .mega.cols-1{width:340px}
+.v3d .mega.cols-2{width:600px;grid-template-columns:1fr 1fr}
+.v3d .mega-col{display:flex;flex-direction:column;min-width:0}
+.v3d .mega-title{margin:4px 12px 4px;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--orange-deep)}
+.v3d .mega-more{grid-column:1/-1;margin-top:4px;padding:10px 12px 4px;border-top:1px solid var(--line);font-size:14px;font-weight:700;color:var(--orange-deep);text-decoration:none}
+.v3d .mega-more:hover{color:var(--ink)}
+.v3d .menu-item{display:flex;flex-direction:column;gap:2px;width:100%;padding:9px 12px;background:none;border:0;border-radius:8px;font:inherit;font-size:14px;text-align:left;color:var(--ink);text-decoration:none;cursor:pointer}
+.v3d .menu-item span{font-weight:600}
+.v3d .menu-item small{font-size:12.5px;line-height:1.4;color:var(--muted)}
+.v3d .menu-item:hover,.v3d .menu-item[aria-current="page"]{background:var(--orange-soft)}
+.v3d .menu-item:focus-visible,.v3d .mega-more:focus-visible,.v3d .nav-link:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+.v3d .nav-link.current{color:var(--ink);box-shadow:inset 0 -2px 0 var(--orange)}
 .v3d .auth{display:flex;align-items:center;gap:8px}
 .v3d button.btn{border:0;cursor:pointer;font-family:inherit}
 .v3d .btn-sm{padding:8px 14px;font-size:14px}
 .v3d .menu-btn{display:none;width:40px;height:40px;align-items:center;justify-content:center;background:none;border:0;color:var(--ink);cursor:pointer}
-.v3d .mobile-menu{position:fixed;inset:64px 0 0;z-index:19;overflow-y:auto;padding:16px max(16px,env(safe-area-inset-right,0px)) calc(24px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));background:var(--bg);display:flex;flex-direction:column;gap:4px}
+.v3d .mobile-menu{position:fixed;inset:64px 0 0;z-index:19;background:var(--bg);display:flex;flex-direction:column}
+.v3d .mobile-scroll{flex:1;overflow-y:auto;padding:12px max(16px,env(safe-area-inset-right,0px)) 16px max(16px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:2px}
+.v3d .mobile-cta{padding:12px max(16px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));border-top:1px solid var(--line);background:var(--bg)}
+.v3d .mobile-cta .btn{width:100%;justify-content:center}
+.v3d .mobile-group{border-bottom:1px solid var(--line)}
+.v3d .mobile-group summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:14px 12px;font-size:17px;font-weight:700;color:var(--ink)}
+.v3d .mobile-group summary::-webkit-details-marker{display:none}
+.v3d .mobile-group summary::after{content:"+";font-size:22px;font-weight:400;color:var(--orange)}
+.v3d .mobile-group[open] summary::after{content:"–"}
+.v3d .mobile-group summary:focus-visible{outline:2px solid var(--orange);outline-offset:-2px;border-radius:6px}
+.v3d .mobile-group > div{padding-bottom:4px}
+.v3d .mobile-menu .menu-item.more{color:var(--orange-deep);font-weight:700;margin-bottom:8px}
+.v3d .mobile-menu .menu-item.top-level{font-size:17px;font-weight:700;padding:14px 12px;border-bottom:1px solid var(--line);border-radius:0}
 .v3d .mobile-menu .menu-item{font-size:16px;padding:12px}
-.v3d .mobile-menu .label{padding:16px 12px 4px}
-.v3d .mobile-menu .auth{padding:16px 12px 0}
+.v3d .mobile-menu .label{padding:10px 12px 2px;margin:0}
+.v3d .mobile-menu .auth{padding:16px 12px 0;gap:20px}
 .v3d .cta-short{display:none}
 .v3d .progress{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:var(--orange)}
 
@@ -144,8 +166,7 @@
 .v3d .contact-line a{color:var(--ink);font-weight:700;text-decoration-color:var(--orange);text-underline-offset:3px}
 
 
-/* 1100px: with the Case studies menu, the desktop links no longer fit below this width. */
-@media (max-width:1100px){
+@media (max-width:900px){
   .v3d .nav-links,.v3d .nav .auth{display:none}
   .v3d .menu-btn{display:inline-flex}
 }
