@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { ChevronDown, Menu, MessageCircle, X } from 'lucide-react'
 import { useAuth } from '../contexts/AuthContext'
 import { CAL_ATTRS } from '../lib/cal'
@@ -15,8 +15,57 @@ import '../pages/home3d.css'
 const WHATSAPP_NUMBER = '919393979892'
 const WHATSAPP_TEXT = "Hi Vikku Labs, I'd like to talk about automating part of my business."
 
-const serviceLinks = servicePages.map(({ slug, navLabel }) => ({ label: navLabel, path: `/${slug}` }))
-const caseLinks = [...CASE_STUDIES.map(({ name, to }) => ({ label: name, path: to })), { label: 'All work', path: '/work' }]
+// One-line descriptions shown under each link in the menus.
+const SERVICE_DESC = {
+  'ai-agents': 'Software that answers, looks things up and takes approved actions',
+  'ai-automation': 'Hand the repetitive steps between your tools to automation',
+  'ai-integration': 'Add AI features to the website or system you already have',
+  'ai-software-development': 'AI-powered products and SaaS, from first sketch to launch',
+  'ai-voice-agents': 'Voice and chat assistants that answer, book and hand over',
+}
+
+// The three menus. Each column is a heading (optional) and its links; `more` is the "see all" link.
+const MENUS = [
+  {
+    id: 'services', label: 'Services', more: { label: 'All services', path: '/#services' },
+    columns: [{ items: servicePages.map(({ slug, navLabel }) => ({ label: navLabel, path: `/${slug}`, desc: SERVICE_DESC[slug] })) }],
+  },
+  {
+    id: 'work', label: 'Work', more: { label: 'All work', path: '/work' },
+    columns: [
+      {
+        title: 'Products',
+        items: [
+          { label: 'Vikku AI Receptionist', path: '/products/hospital-receptionist', desc: 'AI phone receptionist for hospitals' },
+          { label: 'Restaurant management system', path: '/products/restaurant-management-system', desc: 'Billing, kitchen, stock and delivery' },
+          { label: 'School management system', path: '/products/school-management-system', desc: 'Admissions, attendance, exams and fees' },
+          { label: 'Harsha Farms', path: '/products/harsha-farms', desc: 'Dairy subscription and delivery app' },
+          { label: 'Vikku PM', path: '/pm', desc: 'AI project management' },
+        ],
+      },
+      {
+        title: 'Client case studies',
+        items: CASE_STUDIES.filter(c => c.kind !== 'Product').map(c => ({ label: c.name, path: c.to, desc: c.short || c.desc })),
+      },
+    ],
+  },
+  {
+    id: 'resources', label: 'Resources',
+    columns: [
+      { title: 'Read', items: [{ label: 'Blog', path: '/blog', desc: 'Plain-English guides for business owners' }] },
+      { title: 'Free tools', items: toolLinks.filter(t => t.path !== '/pm').map(({ label, path }) => ({ label, path })) },
+    ],
+  },
+]
+
+// Which top-level item the current page belongs to, for the highlight.
+function sectionOf(path) {
+  if (servicePages.some(p => path === `/${p.slug}`)) return 'services'
+  if (path.startsWith('/products') || path.startsWith('/work')) return 'work'
+  if (path.startsWith('/blog') || path.startsWith('/tools')) return 'resources'
+  if (path.startsWith('/about')) return 'about'
+  return null
+}
 
 export function BookButton({ className = '', short = 'Book a call', location }) {
   return (
@@ -37,15 +86,35 @@ export function WhatsAppButton() {
   )
 }
 
-function Dropdown({ label, items, open, setOpen, go }) {
+function MenuLink({ item, path, onPick }) {
+  const current = item.path === path
   return (
-    <div className="tools" onMouseEnter={() => setOpen(true)} onMouseLeave={() => setOpen(false)}>
-      <button type="button" className="nav-link" aria-expanded={open} onClick={() => setOpen(!open)}>
-        {label} <ChevronDown size={14} />
+    <Link className="menu-item" to={item.path} aria-current={current ? 'page' : undefined} onClick={onPick}>
+      <span>{item.label}</span>
+      {item.desc && <small>{item.desc}</small>}
+    </Link>
+  )
+}
+
+// Opens on hover or click; closes on Escape (handled in SiteNav), on leaving, or when focus moves out.
+function Dropdown({ menu, open, setOpen, current, path, onPick }) {
+  return (
+    <div className="tools" onMouseEnter={() => setOpen(true)} onMouseLeave={() => setOpen(false)}
+      onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false) }}>
+      <button type="button" className={`nav-link${current ? ' current' : ''}`} aria-expanded={open} aria-controls={`menu-${menu.id}`} onClick={() => setOpen(!open)}>
+        {menu.label} <ChevronDown size={14} />
       </button>
       {open && (
-        <div className="tools-menu">
-          <div>{items.map(({ label: l, path }) => <button key={path} type="button" className="menu-item" onClick={() => go(path)}>{l}</button>)}</div>
+        <div className="tools-menu" id={`menu-${menu.id}`}>
+          <div className={`mega cols-${menu.columns.length}`}>
+            {menu.columns.map((col, i) => (
+              <div className="mega-col" key={col.title || i}>
+                {col.title && <p className="mega-title">{col.title}</p>}
+                {col.items.map(item => <MenuLink key={item.path} item={item} path={path} onPick={onPick} />)}
+              </div>
+            ))}
+            {menu.more && <Link className="mega-more" to={menu.more.path} onClick={onPick}>{menu.more.label} →</Link>}
+          </div>
         </div>
       )}
     </div>
@@ -55,9 +124,11 @@ function Dropdown({ label, items, open, setOpen, go }) {
 // Links use "/#…" so they scroll on the homepage and navigate there from any other page.
 export default function SiteNav() {
   const navigate = useNavigate()
+  const { pathname } = useLocation()
   const { user, signOut } = useAuth()
-  const [open, setOpen] = useState(null) // 'cases' | 'services' | 'tools' | null
+  const [open, setOpen] = useState(null) // a MENUS id, or null
   const [menuOpen, setMenuOpen] = useState(false)
+  const section = sectionOf(pathname)
 
   useEffect(() => {
     const onKey = (e) => { if (e.key === 'Escape') { setOpen(null); setMenuOpen(false) } }
@@ -65,19 +136,13 @@ export default function SiteNav() {
     return () => removeEventListener('keydown', onKey)
   }, [])
 
-  const go = (path) => { setOpen(null); setMenuOpen(false); navigate(path); scrollTo(0, 0) }
+  const pick = () => { setOpen(null); setMenuOpen(false); scrollTo(0, 0) }
+  const go = (path) => { pick(); navigate(path) }
   const toggle = (name) => (v) => setOpen(v ? name : null)
-  const auth = user ? (
-    <div className="auth">
-      <button type="button" className="nav-link" onClick={() => go('/dashboard')}>Dashboard</button>
-      <button type="button" className="nav-link" onClick={async () => { await signOut(); setMenuOpen(false) }}>Sign out</button>
-    </div>
-  ) : (
-    <div className="auth">
-      <button type="button" className="nav-link" onClick={() => go('/login')}>Sign in</button>
-      <button type="button" className="nav-link" onClick={() => go('/signup')}>Sign up</button>
-    </div>
-  )
+  // Sign-in is for Vikku PM accounts, so one quiet link is enough; Sign up is on the sign-in page.
+  const auth = user
+    ? <button type="button" className="nav-link" onClick={() => go('/dashboard')}>Dashboard</button>
+    : <button type="button" className="nav-link" onClick={() => go('/login')}>Sign in</button>
 
   return (
     <>
@@ -86,14 +151,12 @@ export default function SiteNav() {
           <a className="logo" href="/#top" onClick={() => setMenuOpen(false)}><img className="logo-mark" src="/logo.png" alt="" />Vikku Labs</a>
           <nav className="nav" aria-label="Main">
             <div className="nav-links">
-              <a className="nav-link" href="/products">Products</a>
-              <Dropdown label="Case studies" items={caseLinks} open={open === 'cases'} setOpen={toggle('cases')} go={go} />
-              <a className="nav-link" href="/blog">Blog</a>
-              <Dropdown label="Services" items={serviceLinks} open={open === 'services'} setOpen={toggle('services')} go={go} />
-              <a className="nav-link" href="/about">About</a>
-              <Dropdown label="Free tools" items={toolLinks} open={open === 'tools'} setOpen={toggle('tools')} go={go} />
+              {MENUS.map(m => (
+                <Dropdown key={m.id} menu={m} open={open === m.id} setOpen={toggle(m.id)} current={section === m.id} path={pathname} onPick={pick} />
+              ))}
+              <Link className={`nav-link${section === 'about' ? ' current' : ''}`} to="/about" aria-current={pathname === '/about' ? 'page' : undefined} onClick={pick}>About</Link>
             </div>
-            {auth}
+            <div className="auth">{auth}</div>
             <BookButton className="btn-sm" location="nav" />
             <button type="button" className="menu-btn" aria-label={menuOpen ? 'Close menu' : 'Open menu'} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>
               {menuOpen ? <X size={22} /> : <Menu size={22} />}
@@ -105,17 +168,27 @@ export default function SiteNav() {
       {/* Outside the header: its backdrop-filter would trap a fixed child inside the 64px bar. */}
       {menuOpen && (
         <div className="mobile-menu">
-          <a className="menu-item" href="/products" onClick={() => setMenuOpen(false)}>Products</a>
-          <a className="menu-item" href="/blog" onClick={() => setMenuOpen(false)}>Blog</a>
-          <a className="menu-item" href="/about" onClick={() => setMenuOpen(false)}>About</a>
-          <a className="menu-item" href="/#contact" onClick={() => setMenuOpen(false)}>Contact</a>
-          <p className="label">Case studies</p>
-          {caseLinks.map(({ label, path }) => <button key={path} type="button" className="menu-item" onClick={() => go(path)}>{label}</button>)}
-          <p className="label">Services</p>
-          {serviceLinks.map(({ label, path }) => <button key={path} type="button" className="menu-item" onClick={() => go(path)}>{label}</button>)}
-          <p className="label">Free tools</p>
-          {toolLinks.map(({ label, path }) => <button key={path} type="button" className="menu-item" onClick={() => go(path)}>{label}</button>)}
-          {auth}
+          <div className="mobile-scroll">
+            {MENUS.map(m => (
+              <details key={m.id} className="mobile-group" open={section === m.id}>
+                <summary>{m.label}</summary>
+                {m.columns.map((col, i) => (
+                  <div key={col.title || i}>
+                    {col.title && <p className="label">{col.title}</p>}
+                    {col.items.map(item => <MenuLink key={item.path} item={{ ...item, desc: undefined }} path={pathname} onPick={pick} />)}
+                  </div>
+                ))}
+                {m.more && <Link className="menu-item more" to={m.more.path} onClick={pick}>{m.more.label} →</Link>}
+              </details>
+            ))}
+            <Link className="menu-item top-level" to="/about" aria-current={pathname === '/about' ? 'page' : undefined} onClick={pick}>About</Link>
+            <a className="menu-item top-level" href="/#contact" onClick={() => setMenuOpen(false)}>Contact</a>
+            <div className="auth">
+              {auth}
+              {user && <button type="button" className="nav-link" onClick={async () => { await signOut(); setMenuOpen(false) }}>Sign out</button>}
+            </div>
+          </div>
+          <div className="mobile-cta"><BookButton location="mobile-menu" /></div>
         </div>
       )}
     </>

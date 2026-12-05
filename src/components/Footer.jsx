@@ -3,6 +3,7 @@ import { Mail, Instagram } from 'lucide-react'
 import { subscribe, trapProps } from '../lib/signup'
 import { CAL_ATTRS } from '../lib/cal'
 import { servicePages } from '../data/servicePages'
+import { CASE_STUDIES } from '../data/company'
 
 const company = [
   { label: 'About',    href: '/about' },
@@ -12,6 +13,14 @@ const company = [
   { label: 'Work',     href: '/work' },
   { label: 'Contact',  cal: true },
 ]
+
+// Every product and case study page, so each one is linked from the whole site.
+const products = [
+  { label: 'Vikku AI Receptionist', href: '/products/hospital-receptionist' },
+  ...CASE_STUDIES.filter(c => c.kind === 'Product').map(c => ({ label: c.name, href: c.to })),
+  { label: 'Vikku PM', href: '/pm' },
+]
+const caseStudies = CASE_STUDIES.filter(c => c.kind !== 'Product').map(c => ({ label: c.name, href: c.to }))
 
 const tools = [
   { label: 'Project Estimator',   href: '/tools/project-estimator' },
@@ -59,9 +68,9 @@ export default function Footer() {
   return (
     <footer className="border-t border-white/[0.05] pt-12 pb-8 px-6">
       <div className="max-w-6xl mx-auto">
-        <div className="grid grid-cols-2 md:grid-cols-5 gap-8 mb-10">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8 mb-10">
           {/* Brand */}
-          <div className="col-span-2 md:col-span-1">
+          <div className="col-span-2 md:col-span-3 lg:col-span-1">
             <img src="/logo.png" alt="Vikku Labs" className="h-6 w-auto object-contain mb-2.5" />
             <p className="text-white text-xs leading-relaxed mb-2.5 max-w-[200px]">
               AI agents, business automation and intelligent software.
@@ -116,6 +125,27 @@ export default function Footer() {
             </ul>
           </div>
 
+          {/* Work */}
+          <div>
+            <h4 className="text-[10px] text-white uppercase tracking-widest mb-4">Products</h4>
+            <ul className="space-y-3">
+              {products.map(({ label, href }) => (
+                <li key={href}>
+                  <a href={href} className="text-white text-xs hover:text-white/70 transition-colors">{label}</a>
+                </li>
+              ))}
+            </ul>
+            <h4 className="text-[10px] text-white uppercase tracking-widest mb-3 mt-6">Case Studies</h4>
+            <ul className="space-y-3">
+              {caseStudies.map(({ label, href }) => (
+                <li key={href}>
+                  <a href={href} className="text-white text-xs hover:text-white/70 transition-colors">{label}</a>
+                </li>
+              ))}
+              <li><a href="/work" className="text-white text-xs hover:text-white/70 transition-colors">All work</a></li>
+            </ul>
+          </div>
+
           {/* Tools */}
           <div>
             <h4 className="text-[10px] text-white uppercase tracking-widest mb-4">Free Tools</h4>
@@ -137,7 +167,7 @@ export default function Footer() {
           </div>
 
           {/* Email capture */}
-          <div>
+          <div className="col-span-2 md:col-span-1">
             <h4 className="text-[10px] text-white uppercase tracking-widest mb-4">Stay in the Loop</h4>
             <p className="text-white/50 text-[10px] mb-3 leading-relaxed">
               Tips on growing your business online. No spam.
