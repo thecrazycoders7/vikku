@@ -63,7 +63,7 @@ const TABS = {
     { label: 'Attendance', title: 'Check members in at the door in seconds', desc: 'Scan a member’s QR code, or search and check in manually.', points: ['Shows the plan, days left and pending dues before confirming', 'Warns the front desk when a member has dues to collect', 'Today’s list of who is inside and who has checked out, with time spent', 'Daily, weekly and monthly attendance charts and peak gym hours'], ...shot('qr-checkin') },
     { label: 'Payments', title: 'Every rupee tied to a member', desc: 'Today’s collection, monthly revenue, pending dues and total transactions, with collection split by UPI, cash, card and bank transfer.', points: ['Filter by paid, pending and failed', 'Record a payment: pick the member and plan, apply a discount, choose the method', 'Branded receipt with the gym’s name and address, ready to download or share', 'Send a payment link to members with pending dues'], ...shot('record-payment') },
     { label: 'Reports', title: 'Numbers the owner actually needs', desc: 'Daily, weekly and monthly views of the whole business.', points: ['New registrations, renewals and expired memberships', 'Revenue by plan and payment collection', 'Membership mix: how many members are on each plan', 'Training sessions and trainer performance'], ...shot('reports') },
-  ].map(t => ({ ...t, phone: true })),
+  ].map(t => ({ ...t, img: t.src, phone: true })), // the tab panel reads `img`, not `src`
 }
 
 const MORE = {
