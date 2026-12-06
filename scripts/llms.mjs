@@ -28,6 +28,7 @@ const lines = [
   '## Products',
   link('Vikku AI receptionist for hospitals', '/products/hospital-receptionist', 'answers calls in Telugu, English and Hindi; in testing'),
   link('Harsha Farms', '/products/harsha-farms', 'dairy subscription and delivery app; pre-launch'),
+  link('Iron House Fitness', '/work/iron-house-fitness', 'gym management app for members, check-ins, fees and reports; demo on request'),
   link('Restaurant management system', '/products/restaurant-management-system', 'POS, kitchen display, recipes and food cost, stock and delivery for Indian restaurants; demo on request'),
   link('School management system', '/products/school-management-system', 'admissions, attendance, exams, fees, transport and payroll for schools; demo on request'),
   '',
