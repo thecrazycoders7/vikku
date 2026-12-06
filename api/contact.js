@@ -135,6 +135,8 @@ Reply directly to this email to respond to ${name}.
 const DEMOS = {
   school: { product: 'School management system', link: 'https://school-os-vert.vercel.app', org: 'School', size: 'Students' },
   restaurant: { product: 'Restaurant management system', link: 'https://kavari-grand-rms.vercel.app', org: 'Restaurant', size: 'Outlets' },
+  // ponytail: no hosted demo for the gym app yet; put its URL here once there is one.
+  gym: { product: 'Gym management app', link: 'No web demo yet: send the Android APK or a screen recording', org: 'Gym', size: 'Members', extra: [['branches', 'Branches'], ['current', 'Manages members today with']] },
 };
 
 const str = (v, max = 200) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
@@ -148,7 +150,8 @@ async function demoRequest(req, res) {
   if (!check.ok) return res.status(400).json({ error: check.error });
 
   const d = { name: str(b.name), role: str(b.role), phone: str(b.phone, 30), org: str(b.org), city: str(b.city), size: str(b.size), message: str(b.message, 2000) };
-  if (['name', 'role', 'phone', 'org', 'city', 'size'].some((k) => !d[k])) {
+  const extra = (demo.extra || []).map(([k, label]) => [label, str(b[k])]);
+  if (['name', 'role', 'phone', 'org', 'city', 'size'].some((k) => !d[k]) || extra.some(([, x]) => !x)) {
     return res.status(400).json({ error: 'Please fill in every field.' });
   }
   if (!/^[0-9+()\- ]{7,30}$/.test(d.phone)) return res.status(400).json({ error: 'Please enter a valid phone number.' });
@@ -156,7 +159,7 @@ async function demoRequest(req, res) {
   const email = check.email;
   const rows = [
     ['Product', demo.product], ['Role', d.role], ['Email', email], ['Phone', d.phone],
-    [demo.org, d.org], ['City', d.city], [demo.size, d.size], ['Demo link to send', demo.link],
+    [demo.org, d.org], ['City', d.city], [demo.size, d.size], ...extra, ['Demo link to send', demo.link],
   ];
   const notes = `Requested the ${demo.product.toLowerCase()} demo.\n${rows.slice(1).filter(([k]) => k !== 'Email').map(([k, v]) => `${k}: ${v}`).join('\n')}${d.message ? `\nMessage: ${d.message}` : ''}`;
 

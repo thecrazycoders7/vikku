@@ -17,6 +17,7 @@ const Blog                  = lazy(() => import('./pages/Blog'))
 const BlogPost              = lazy(() => import('./pages/BlogPost'))
 const ProductReceptionist   = lazy(() => import('./pages/ProductReceptionist'))
 const CaseStudyHarshaFarms  = lazy(() => import('./pages/CaseStudyHarshaFarms'))
+const CaseStudyIronHouse    = lazy(() => import('./pages/CaseStudyIronHouse'))
 const CaseStudyRestaurant   = lazy(() => import('./pages/CaseStudyRestaurant'))
 const CaseStudySchool       = lazy(() => import('./pages/CaseStudySchool'))
 const Login                 = lazy(() => import('./pages/Login'))
@@ -115,6 +116,7 @@ export default function App() {
               <Route path="/products/restaurant-management-system" element={<CaseStudyRestaurant />} />
               <Route path="/products/school-management-system" element={<CaseStudySchool />} />
               <Route path="/work/jobly-solutions"    element={<CaseStudyJobly />} />
+              <Route path="/work/iron-house-fitness" element={<CaseStudyIronHouse />} />
               <Route path="/login"                   element={<Login />} />
               <Route path="/signup"                  element={<Signup />} />
               <Route path="/forgot-password"         element={<ForgotPassword />} />

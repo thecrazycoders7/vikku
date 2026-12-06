@@ -145,7 +145,7 @@ export default function ProductLayout({ seo, crumb, parent = { to: '/products', 
         )}
 
         {features && (
-          <section className="svc-section pp-features">
+          <section className="svc-section pp-features" id="features">
             <h2>{features.title}</h2>
             {features.lead && <p className="lead">{features.lead}</p>}
             <Carousel items={features.items} />

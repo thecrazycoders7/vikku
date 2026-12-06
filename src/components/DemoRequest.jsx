@@ -21,6 +21,19 @@ const FORMS = {
     size: 'Number of outlets',
     sizes: ['1', '2 to 5', '6 to 20', 'Over 20'],
   },
+  gym: {
+    product: 'Gym management app',
+    org: 'Gym name',
+    roles: ['Owner', 'Manager', 'Trainer', 'Other'],
+    size: 'Number of members',
+    sizes: ['Under 100', '100 to 300', '300 to 1,000', 'Over 1,000'],
+    // Extra questions: [field, label, options]. The keys must match `extra` in DEMOS in api/contact.js.
+    extra: [
+      ['branches', 'Branches', ['1', '2 to 5', '6 or more']],
+      ['current', 'How do you manage members today?', ['Register', 'Excel', 'Another app', 'Other']],
+    ],
+    done: 'Thanks! We’ll send you the live demo link on WhatsApp or email within one working day.',
+  },
 }
 
 const EMPTY = { name: '', role: '', email: '', phone: '', org: '', city: '', size: '', message: '' }
@@ -78,9 +91,9 @@ export default function DemoRequest({ product, label = 'Request a live demo', cl
     </label>
   )
   const select = (k, labelText, options) => (
-    <label className="dr-field">
+    <label className="dr-field" key={k}>
       <span>{labelText}</span>
-      <select value={v[k]} onChange={set(k)} required>
+      <select value={v[k] ?? ''} onChange={set(k)} required>
         <option value="" disabled>Choose one</option>
         {options.map(o => <option key={o}>{o}</option>)}
       </select>
@@ -98,7 +111,7 @@ export default function DemoRequest({ product, label = 'Request a live demo', cl
             {status === 'done' ? (
               <div className="dr-done" role="status">
                 <h2 id="dr-title">Request received</h2>
-                <p>Thanks, {v.name.split(' ')[0]}. We'll check your details and send the demo link for the {f.product.toLowerCase()} to <strong>{v.email}</strong>.</p>
+                <p>{f.done || <>Thanks, {v.name.split(' ')[0]}. We'll check your details and send the demo link for the {f.product.toLowerCase()} to <strong>{v.email}</strong>.</>}</p>
                 <button type="button" className="btn btn-primary" onClick={close}>Close</button>
               </div>
             ) : (
@@ -114,6 +127,7 @@ export default function DemoRequest({ product, label = 'Request a live demo', cl
                   {field('org', f.org, { autoComplete: 'organization' })}
                   {field('city', 'City', { autoComplete: 'address-level2' })}
                   {select('size', f.size, f.sizes)}
+                  {f.extra?.map(([k, label, options]) => select(k, label, options))}
                 </div>
                 <label className="dr-field">
                   <span>Anything you'd like to see? <i>Optional</i></span>

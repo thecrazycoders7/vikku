@@ -40,6 +40,7 @@ const MENUS = [
           { label: 'Restaurant management system', path: '/products/restaurant-management-system', desc: 'Billing, kitchen, stock and delivery' },
           { label: 'School management system', path: '/products/school-management-system', desc: 'Admissions, attendance, exams and fees' },
           { label: 'Harsha Farms', path: '/products/harsha-farms', desc: 'Dairy subscription and delivery app' },
+          { label: 'Iron House Fitness', path: '/work/iron-house-fitness', desc: 'Gym management app' },
           { label: 'Vikku PM', path: '/pm', desc: 'AI project management' },
         ],
       },
