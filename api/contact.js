@@ -137,6 +137,9 @@ const DEMOS = {
   restaurant: { product: 'Restaurant management system', link: 'https://kavari-grand-rms.vercel.app', org: 'Restaurant', size: 'Outlets' },
   // ponytail: no hosted demo for the gym app yet; put its URL here once there is one.
   gym: { product: 'Gym management app', link: 'No web demo yet: send the Android APK or a screen recording', org: 'Gym', size: 'Members', extra: [['branches', 'Branches'], ['current', 'Manages members today with']] },
+  realestate: { product: 'Real estate AI receptionist', link: 'https://nivasa-azure.vercel.app', org: 'Agency', size: 'Consultants' },
+  // ponytail: no hosted demo for Morsel yet; put its URL here once there is one.
+  food: { product: 'Food delivery app', link: 'No web demo yet: send the Android APK or a screen recording', org: 'Business', size: 'Outlets or kitchens', extra: [['business', 'Business type']] },
 };
 
 const str = (v, max = 200) => (typeof v === 'string' ? v.trim().slice(0, max) : '');

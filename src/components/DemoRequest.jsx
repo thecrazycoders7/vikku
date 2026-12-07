@@ -34,6 +34,21 @@ const FORMS = {
     ],
     done: 'Thanks! We’ll send you the live demo link on WhatsApp or email within one working day.',
   },
+  realestate: {
+    product: 'Real estate AI receptionist',
+    org: 'Agency or builder name',
+    roles: ['Owner or director', 'Sales manager', 'Consultant', 'Reception', 'Other'],
+    size: 'Number of consultants',
+    sizes: ['1 to 5', '6 to 20', '21 to 50', 'Over 50'],
+  },
+  food: {
+    product: 'Food delivery app',
+    org: 'Business name',
+    roles: ['Owner or founder', 'Manager', 'Operations', 'Other'],
+    size: 'Number of outlets or kitchens',
+    sizes: ['1', '2 to 5', '6 to 20', 'Over 20'],
+    extra: [['business', 'Business type', ['Restaurant', 'Restaurant chain', 'Cloud kitchen', 'Delivery startup', 'Other']]],
+  },
 }
 
 const EMPTY = { name: '', role: '', email: '', phone: '', org: '', city: '', size: '', message: '' }
