@@ -1,7 +1,8 @@
 import { Fragment, useCallback, useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Mic, Send, Square, Volume2, X } from 'lucide-react'
+import { Mic, Phone, Send, Square, Volume2, X } from 'lucide-react'
 import AskAvatar from './AskAvatar'
+import AskCall, { canCall } from './AskCall'
 import { trackEvent } from '../utils/analytics'
 
 // "Ask Vikku": a chat panel that answers questions about the site from its own pages and blog.
@@ -72,6 +73,7 @@ export default function AskVikku() {
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
   const [listening, setListening] = useState(false)
+  const [inCall, setInCall] = useState(false)
   const list = useRef(null)
   const field = useRef(null)
   const rec = useRef(null)
@@ -135,7 +137,7 @@ export default function AskVikku() {
   useEffect(() => { sessionStorage.setItem(KEY, JSON.stringify(state)) }, [state])
   useEffect(() => { list.current?.scrollTo({ top: list.current.scrollHeight, behavior: 'smooth' }) }, [messages.length, busy, open])
   useEffect(() => {
-    if (!open) { rec.current?.abort(); stopTalking(); return }
+    if (!open) { rec.current?.abort(); stopTalking(); setInCall(false); return }
     field.current?.focus()
     const onKey = (e) => { if (e.key === 'Escape') setState(s => ({ ...s, open: false })) }
     document.addEventListener('keydown', onKey)
@@ -192,6 +194,12 @@ export default function AskVikku() {
     r.start()
   }
 
+  const startCall = () => { rec.current?.abort(); stopTalking(); setError(''); setInCall(true); trackEvent('assistant_call', { event_category: 'engagement' }) }
+  // What was said on the call joins the chat, so the visitor can scroll back and follow up in text.
+  const saveCall = useCallback((turns) => {
+    if (turns.length) setState(s => ({ ...s, messages: [...s.messages, ...turns] }))
+  }, [])
+
   const setOpen = (v) => setState(s => ({ ...s, open: v }))
   const reset = () => { setState(s => ({ ...s, messages: [] })); setError('') }
 
@@ -208,14 +216,17 @@ export default function AskVikku() {
       <header>
         <AskAvatar size={46} level={level} mode={listening ? 'listening' : playing?.state === 'speaking' ? 'speaking' : busy || playing ? 'thinking' : 'idle'} />
         <div><strong>Vikku</strong><small>{listening ? 'Listening…' : playing?.state === 'speaking' ? 'Speaking…' : busy ? 'Thinking…' : 'AI assistant · answers from our website'}</small></div>
-        {messages.length > 0 && <button type="button" className="ask-reset" onClick={reset}>New chat</button>}
+        {canCall && !inCall && <button type="button" className="ask-callbtn" onClick={startCall} aria-label="Start a live voice call"><Phone size={16} /> Call</button>}
+        {messages.length > 0 && !inCall && <button type="button" className="ask-reset" onClick={reset}>New chat</button>}
         <button type="button" className="ask-close" onClick={() => setOpen(false)} aria-label="Close"><X size={18} /></button>
       </header>
 
+      {inCall ? <AskCall endpoint={ENDPOINT} headers={HEADERS} onTurns={saveCall} onClose={() => setInCall(false)} /> : <>
       <div className="ask-list" ref={list} aria-live="polite">
         {messages.length === 0 && (
           <div className="ask-hello">
             <p>Hi, I’m Vikku, the AI assistant for Vikku Labs. Ask me anything about our services, products, past work, prices or how to get started.{Recognition ? ' Type, or tap the mic and just talk to me.' : ''}</p>
+            {canCall && <button type="button" className="ask-callcta" onClick={startCall}><Phone size={18} /> Talk to Vikku on a live call</button>}
             <div className="ask-starters">{STARTERS.map(s => <button type="button" key={s} onClick={() => ask(s)}>{s}</button>)}</div>
           </div>
         )}
@@ -249,6 +260,7 @@ export default function AskVikku() {
         <button type="submit" disabled={busy || !input.trim()} aria-label="Send"><Send size={18} /></button>
       </form>
       <p className="ask-note">AI answers can be wrong. For anything important, <a href="mailto:connect@vikku.in">email us</a>.</p>
+      </>}
     </section>
   )
 }
