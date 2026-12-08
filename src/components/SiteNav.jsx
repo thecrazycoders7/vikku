@@ -40,6 +40,7 @@ const MENUS = [
           { label: 'Vikku AI Receptionist', path: '/products/hospital-receptionist', desc: 'AI phone receptionist for hospitals' },
           { label: 'Vikku HMS', path: '/products/hospital-management-system', desc: 'Hospital management system' },
           { label: 'Nivasa AI', path: '/products/nivasa-ai', desc: 'AI receptionist for real estate' },
+          { label: 'Vikku PMS', path: '/products/pharmacy-management-system', desc: 'Pharmacy management system' },
           { label: 'Restaurant management system', path: '/products/restaurant-management-system', desc: 'Billing, kitchen, stock and delivery' },
           { label: 'School management system', path: '/products/school-management-system', desc: 'Admissions, attendance, exams and fees' },
           { label: 'Harsha Farms', path: '/products/harsha-farms', desc: 'Dairy subscription and delivery app' },

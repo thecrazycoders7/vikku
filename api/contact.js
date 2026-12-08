@@ -139,6 +139,8 @@ const DEMOS = {
   gym: { product: 'Gym management app', link: 'No web demo yet: send the Android APK or a screen recording', org: 'Gym', size: 'Members', extra: [['branches', 'Branches'], ['current', 'Manages members today with']] },
   // ponytail: no hosted demo for Vikku HMS; the app is an Android APK (~/vikku-hms).
   hospital: { product: 'Hospital management system', link: 'No web demo yet: send the Android APK or a screen recording', org: 'Hospital', size: 'Beds', extra: [['current', 'Manages patients today with']] },
+  // ponytail: no hosted demo for the pharmacy app; it's an Android APK (~/medicare-pharmacy).
+  pharmacy: { product: 'Pharmacy management system', link: 'No web demo yet: send the Android APK or a screen recording', org: 'Pharmacy', size: 'Stores', extra: [['current', 'Manages billing and stock today with']] },
   realestate: { product: 'Real estate AI receptionist', link: 'https://nivasa-azure.vercel.app', org: 'Agency', size: 'Consultants' },
   // ponytail: no hosted demo for Morsel yet; put its URL here once there is one.
   food: { product: 'Food delivery app', link: 'No web demo yet: send the Android APK or a screen recording', org: 'Business', size: 'Outlets or kitchens', extra: [['business', 'Business type']] },
