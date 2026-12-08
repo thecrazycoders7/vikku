@@ -44,7 +44,10 @@ async function main() {
       try {
         await page.goto(base + route.slice(1), { waitUntil: 'networkidle0' })
         await page.waitForSelector('html[data-seo-ready="true"]', { timeout: 10000 })
-        let html = await page.content()
+        // Vite injects <link rel="modulepreload"> tags for the page's lazy chunks with this preview
+        // server's absolute URL (http://localhost:4173/assets/...). Make them site-relative, so on
+        // vikku.in they preload instead of failing the CSP.
+        let html = (await page.content()).replaceAll(base, '/')
 
         // Cal's loader injects <script src=embed.js> at runtime. Prerender
         // captures it, so on the client embed.js loads twice (baked tag + the
