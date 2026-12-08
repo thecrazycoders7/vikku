@@ -4,10 +4,11 @@ import Footer from '../components/Footer'
 import Seo from '../components/Seo'
 import './home3d.css'
 
-const DESCRIPTION = 'Software built and run by Vikku Labs, including Vikku, an AI phone receptionist for hospitals, Nivasa, an AI receptionist for real estate, Morsel, a food delivery app, Harsha Farms, a dairy delivery app, Iron House Fitness, a gym management app, a restaurant management system, a school management system and Vikku PM.'
+const DESCRIPTION = 'Software built and run by Vikku Labs, including Vikku, an AI phone receptionist for hospitals, Vikku HMS, a hospital management system, Nivasa, an AI receptionist for real estate, Morsel, a food delivery app, Harsha Farms, a dairy delivery app, Iron House Fitness, a gym management app, a restaurant management system, a school management system and Vikku PM.'
 
 const PRODUCTS = [
   { name: 'Vikku AI Receptionist', status: 'In testing, no live hospital yet', desc: 'An AI phone receptionist for hospitals. It answers calls in Telugu, English and Hindi, books patients into the doctor\'s real queue, and hands emergencies to staff.', to: '/products/hospital-receptionist', cta: 'View product' },
+  { name: 'Vikku HMS', status: 'Prototype with sample data, demo on request', desc: 'A hospital management app for Android and iOS: patients, appointments, OPD queue, admissions and beds, medical records, prescriptions, pharmacy, lab, billing, staff and emergency, with a screen for every role.', to: '/products/hospital-management-system', cta: 'View product' },
   { name: 'Nivasa AI', status: 'Live with a demo agency, demo on request', desc: 'An AI receptionist and CRM for real estate agencies. It answers buyers in Telugu, Tanglish, English and Hindi, recommends real listings and books site visits.', to: '/products/nivasa-ai', cta: 'View product' },
   { name: 'Harsha Farms', status: 'Pre-launch, runs on Android with sample data', desc: 'A dairy subscription and delivery app that runs a daily milk business from one place, for customers, delivery partners, vendors and administrators.', to: '/products/harsha-farms', cta: 'Read the case study' },
   { name: 'Iron House Fitness', status: 'Demo on request', desc: 'A gym management app for members, renewals, QR check-in, fees, receipts, trainers and reports, on Android and iOS.', to: '/work/iron-house-fitness', cta: 'View product' },
