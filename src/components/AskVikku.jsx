@@ -1,37 +1,42 @@
-import { Fragment, useEffect, useRef, useState } from 'react'
+import { Fragment, useCallback, useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Mic, Send, Sparkles, Volume2, X } from 'lucide-react'
+import { Mic, Send, Square, Volume2, X } from 'lucide-react'
+import AskAvatar from './AskAvatar'
 import { trackEvent } from '../utils/analytics'
 
 // "Ask Vikku": a chat panel that answers questions about the site from its own pages and blog.
 // The answers come from the site-assistant edge function. The chat lives in sessionStorage, so it
 // stays open, with its history, while the visitor follows links to other pages.
 const ENDPOINT = import.meta.env.VITE_ASSISTANT_URL || `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/site-assistant`
+const HEADERS = { 'Content-Type': 'application/json', Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_ANON_KEY}` }
 const KEY = 'ask-vikku'
 const SITE = /^https:\/\/(www\.)?vikku\.in/
-const STARTERS = ['What services do you offer?', 'Show me your products', 'How much does an app cost?', 'How do I start a project?']
+const STARTERS = ['What services do you offer?', 'Show me your products', 'How much does an app cost?', 'How do I start a project with you?']
 
-// Voice uses the browser's own speech recognition and text-to-speech, so there's no extra service or
-// cost. Recognition exists in Chrome, Edge and Safari; the mic only shows where it does.
+// Listening uses the browser's own speech recognition (Chrome, Edge, Safari; the mic only shows where
+// it exists). Answers are spoken with a natural voice from the edge function, falling back to the
+// browser's own voice if that fails.
 const Recognition = typeof window !== 'undefined' && (window.SpeechRecognition || window.webkitSpeechRecognition)
 const canSpeak = typeof window !== 'undefined' && 'speechSynthesis' in window
 const VOICE_LANGS = [['en-IN', 'EN'], ['te-IN', 'తె'], ['hi-IN', 'हि']]
 const langOf = (text) => /[\u0C00-\u0C7F]/.test(text) ? 'te-IN' : /[\u0900-\u097F]/.test(text) ? 'hi-IN' : 'en-IN'
 const plain = (md) => md.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/\*\*/g, '').replace(/^\s*[-•*]\s+/gm, '')
 
-function speak(text) {
-  if (!canSpeak) return
+function speak(text, onEnd) {
+  if (!canSpeak) return false
   const synth = window.speechSynthesis
   synth.cancel()
   const lang = langOf(text)
   const voices = synth.getVoices()
   const voice = voices.find(v => v.lang.replace('_', '-') === lang) || voices.find(v => v.lang.startsWith(lang.slice(0, 2)))
   // ponytail: a device with no Telugu or Hindi voice would read the script as gibberish, so it shows text only.
-  if (!voice && lang !== 'en-IN') return
+  if (!voice && lang !== 'en-IN') return false
   const u = new SpeechSynthesisUtterance(plain(text))
   u.lang = lang
   if (voice) u.voice = voice
+  u.onend = u.onerror = onEnd
   synth.speak(u)
+  return true
 }
 const hush = () => canSpeak && window.speechSynthesis.cancel()
 
@@ -71,12 +76,66 @@ export default function AskVikku() {
   const field = useRef(null)
   const rec = useRef(null)
   const voiced = useRef(false) // the pending question was spoken, so read the answer aloud
+  const [playing, setPlaying] = useState(null) // { i: message index, state: 'loading' | 'speaking' }
+  const player = useRef(null)
+  const talkId = useRef(0)
+  const audioCtx = useRef(null)
+  const analyser = useRef(null)
+  const routed = useRef(false) // the playing audio goes through the analyser, so the face can follow it
   const { open, messages, voiceLang } = state
+
+  // Called from taps: browsers (Safari especially) only let audio start after a user gesture.
+  const unlock = () => {
+    const Ctx = window.AudioContext || window.webkitAudioContext
+    if (!audioCtx.current && Ctx) {
+      audioCtx.current = new Ctx()
+      analyser.current = audioCtx.current.createAnalyser()
+      analyser.current.fftSize = 512
+      analyser.current.connect(audioCtx.current.destination)
+    }
+    audioCtx.current?.resume?.()
+  }
+  // How loud the voice is right now (0–1), for the face's mouth.
+  const level = useCallback(() => {
+    if (routed.current && analyser.current) {
+      const buf = new Uint8Array(analyser.current.fftSize)
+      analyser.current.getByteTimeDomainData(buf)
+      let sum = 0
+      for (const v of buf) sum += ((v - 128) / 128) ** 2
+      return Math.sqrt(sum / buf.length) * 3
+    }
+    const t = performance.now() // browser voice: nothing to measure, so talk in a natural-looking rhythm
+    return 0.3 + 0.3 * Math.sin(t / 90) * Math.sin(t / 233)
+  }, [])
+  const stopTalking = () => { talkId.current++; player.current?.pause(); player.current = null; hush(); setPlaying(null) }
+  const talk = async (text, i) => {
+    stopTalking()
+    const id = talkId.current
+    setPlaying({ i, state: 'loading' })
+    try {
+      const res = await fetch(ENDPOINT, { method: 'POST', headers: HEADERS, body: JSON.stringify({ tts: text }) })
+      if (!res.ok) throw new Error('voice unavailable')
+      const blob = await res.blob()
+      if (id !== talkId.current) return // stopped or replaced while it loaded
+      const url = URL.createObjectURL(blob)
+      const a = new Audio(url)
+      player.current = a
+      routed.current = audioCtx.current?.state === 'running'
+      if (routed.current) audioCtx.current.createMediaElementSource(a).connect(analyser.current)
+      a.onended = a.onerror = () => { URL.revokeObjectURL(url); if (player.current === a) { player.current = null; setPlaying(null) } }
+      await a.play()
+      setPlaying({ i, state: 'speaking' })
+    } catch {
+      if (id !== talkId.current) return
+      routed.current = false
+      setPlaying(speak(text, () => { if (id === talkId.current) setPlaying(null) }) ? { i, state: 'speaking' } : null)
+    }
+  }
 
   useEffect(() => { sessionStorage.setItem(KEY, JSON.stringify(state)) }, [state])
   useEffect(() => { list.current?.scrollTo({ top: list.current.scrollHeight, behavior: 'smooth' }) }, [messages.length, busy, open])
   useEffect(() => {
-    if (!open) { rec.current?.abort(); hush(); return }
+    if (!open) { rec.current?.abort(); stopTalking(); return }
     field.current?.focus()
     const onKey = (e) => { if (e.key === 'Escape') setState(s => ({ ...s, open: false })) }
     document.addEventListener('keydown', onKey)
@@ -88,7 +147,8 @@ export default function AskVikku() {
     if (!question || busy) return
     const byVoice = voiced.current
     voiced.current = false
-    hush()
+    unlock()
+    stopTalking()
     const next = [...messages, { role: 'user', content: question }]
     setState(s => ({ ...s, messages: next })); setInput(''); setError(''); setBusy(true)
     trackEvent('assistant_question', { event_category: 'engagement' })
@@ -101,7 +161,7 @@ export default function AskVikku() {
       const data = await res.json().catch(() => ({}))
       if (!res.ok || !data.answer) throw new Error(data.error || 'Something went wrong. Please try again.')
       setState(s => ({ ...s, messages: [...next, { role: 'assistant', content: data.answer, links: data.links || [] }] }))
-      if (byVoice) speak(data.answer)
+      if (byVoice) talk(data.answer, next.length)
     } catch (err) {
       setError(err.message)
     } finally {
@@ -111,7 +171,8 @@ export default function AskVikku() {
 
   const listen = () => {
     if (listening) { rec.current?.stop(); return }
-    hush()
+    unlock()
+    stopTalking()
     const r = new Recognition()
     r.lang = voiceLang
     r.interimResults = true
@@ -137,7 +198,7 @@ export default function AskVikku() {
   if (!open) {
     return (
       <button type="button" className="ask-fab" onClick={() => setOpen(true)} aria-label="Ask Vikku a question">
-        <Sparkles size={18} /><span>Ask Vikku</span>
+        <AskAvatar size={30} /><span>Ask Vikku</span>
       </button>
     )
   }
@@ -145,7 +206,8 @@ export default function AskVikku() {
   return (
     <section className="ask-panel" role="dialog" aria-label="Ask Vikku">
       <header>
-        <div><strong>Ask Vikku</strong><small>Answers from our website and guides</small></div>
+        <AskAvatar size={46} level={level} mode={listening ? 'listening' : playing?.state === 'speaking' ? 'speaking' : busy || playing ? 'thinking' : 'idle'} />
+        <div><strong>Vikku</strong><small>{listening ? 'Listening…' : playing?.state === 'speaking' ? 'Speaking…' : busy ? 'Thinking…' : 'AI assistant · answers from our website'}</small></div>
         {messages.length > 0 && <button type="button" className="ask-reset" onClick={reset}>New chat</button>}
         <button type="button" className="ask-close" onClick={() => setOpen(false)} aria-label="Close"><X size={18} /></button>
       </header>
@@ -153,14 +215,16 @@ export default function AskVikku() {
       <div className="ask-list" ref={list} aria-live="polite">
         {messages.length === 0 && (
           <div className="ask-hello">
-            <p>Hi! Ask me anything about Vikku Labs: our services, products, past work, prices or how to get started.{Recognition ? ' Type, or tap the mic and ask out loud.' : ''}</p>
+            <p>Hi, I’m Vikku, the AI assistant for Vikku Labs. Ask me anything about our services, products, past work, prices or how to get started.{Recognition ? ' Type, or tap the mic and just talk to me.' : ''}</p>
             <div className="ask-starters">{STARTERS.map(s => <button type="button" key={s} onClick={() => ask(s)}>{s}</button>)}</div>
           </div>
         )}
         {messages.map((m, i) => (
           <div key={i} className={`ask-msg ${m.role}`}>
             {m.role === 'assistant' ? <Rich text={m.content} /> : <p>{m.content}</p>}
-            {m.role === 'assistant' && canSpeak && <button type="button" className="ask-say" onClick={() => speak(m.content)} aria-label="Read this answer aloud"><Volume2 size={14} /> Listen</button>}
+            {m.role === 'assistant' && (playing?.i === i
+              ? <button type="button" className="ask-say on" onClick={stopTalking}><Square size={12} /> {playing.state === 'loading' ? 'Getting ready…' : 'Stop'}</button>
+              : <button type="button" className="ask-say" onClick={() => { unlock(); talk(m.content, i) }} aria-label="Read this answer aloud"><Volume2 size={14} /> Listen</button>)}
             {m.links?.length > 0 && (
               <div className="ask-links">
                 {m.links.map(l => <Link key={l.url} to={l.url.replace(SITE, '') || '/'}>{l.title} →</Link>)}

@@ -455,3 +455,19 @@
 .v3d .ask-lang{flex:none;width:58px;padding:0 6px;border:1px solid var(--line);border-radius:999px;background:#fff;font:inherit;font-size:14px;color:var(--ink);cursor:pointer}
 .v3d .ask-say{display:inline-flex;align-items:center;gap:4px;margin-top:8px;padding:3px 9px;border:1px solid var(--line);border-radius:999px;background:#fff;font:inherit;font-size:12px;color:var(--muted);cursor:pointer}
 .v3d .ask-say:hover{color:var(--ink);border-color:var(--orange)}
+
+/* Ask Vikku's face: blinks, a ring while listening, a soft glow while thinking or speaking. */
+.v3d .ask-avatar{position:relative;flex:none;display:inline-block;border-radius:50%}
+.v3d .ask-avatar svg{display:block;border-radius:50%}
+.v3d .ask-avatar::after{content:"";position:absolute;inset:-3px;border-radius:50%;border:2px solid transparent;transition:border-color .2s}
+.v3d .ask-avatar.listening::after{border-color:var(--orange);animation:ask-pulse 1.4s infinite}
+.v3d .ask-avatar.speaking::after{border-color:rgba(255,106,19,.55)}
+.v3d .ask-avatar.thinking::after{border-color:var(--line);border-top-color:var(--orange);animation:ask-spin 1s linear infinite}
+@keyframes ask-spin{to{transform:rotate(360deg)}}
+.v3d .ask-eyes{transform-origin:50px 48px;animation:ask-blink 4.5s infinite}
+@keyframes ask-blink{0%,93%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@media (prefers-reduced-motion:reduce){.v3d .ask-eyes,.v3d .ask-avatar::after{animation:none}}
+.v3d .ask-fab{padding:6px 18px 6px 6px}
+.v3d .ask-fab .ask-avatar{box-shadow:0 0 0 2px rgba(255,255,255,.15)}
+@media (max-width:720px){.v3d .ask-fab{padding:6px}}
+.v3d .ask-say.on{color:var(--orange-deep);border-color:var(--orange)}
