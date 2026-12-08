@@ -405,3 +405,96 @@
 @media (max-width:860px){.v3d .pp-featured{grid-template-columns:1fr;padding:20px}.v3d .pp-studies,.v3d .pp-grid-2{grid-template-columns:1fr}}
 .v3d .pp-panel[hidden]{display:none}
 .v3d .pp-studies small{padding:0 6px;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--orange-deep)}
+
+/* Ask Vikku site assistant: a button above the WhatsApp one, opening a chat panel. */
+.v3d .ask-fab{position:fixed;z-index:15;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(76px + env(safe-area-inset-bottom,0px));display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border:0;border-radius:999px;background:var(--ink);color:#fff;font:inherit;font-weight:700;font-size:15px;cursor:pointer;box-shadow:0 8px 24px rgba(26,22,18,.18);transition:background .2s}
+.v3d .ask-fab:hover{background:#000}
+.v3d .ask-fab svg{color:var(--orange)}
+@media (max-width:720px){.v3d .ask-fab{padding:14px}.v3d .ask-fab span{display:none}}
+.v3d .ask-panel{position:fixed;z-index:1001;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));width:min(400px,calc(100vw - 32px));height:min(600px,calc(100vh - 32px));display:flex;flex-direction:column;border:1px solid var(--line);border-radius:18px;background:var(--bg);box-shadow:0 24px 60px rgba(26,22,18,.28);overflow:hidden;font-size:15px;line-height:1.5}
+.v3d .ask-panel header{display:flex;align-items:center;gap:8px;padding:14px 14px 12px 18px;border-bottom:1px solid var(--line)}
+.v3d .ask-panel header div{flex:1;display:flex;flex-direction:column}
+.v3d .ask-panel header small{color:var(--muted);font-size:12px}
+.v3d .ask-reset{border:1px solid var(--line);border-radius:999px;background:#fff;padding:5px 12px;font:inherit;font-size:13px;color:var(--muted);cursor:pointer}
+.v3d .ask-close{display:grid;place-items:center;width:34px;height:34px;border:0;border-radius:50%;background:transparent;color:var(--ink);cursor:pointer}
+.v3d .ask-close:hover,.v3d .ask-reset:hover{background:#f6f2ee}
+.v3d .ask-list{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain}
+.v3d .ask-hello p{margin:0 0 12px}
+.v3d .ask-starters{display:flex;flex-wrap:wrap;gap:8px}
+.v3d .ask-starters button{border:1px solid var(--line);border-radius:999px;background:#fff;padding:7px 12px;font:inherit;font-size:13px;color:var(--ink);cursor:pointer;text-align:left}
+.v3d .ask-starters button:hover{border-color:var(--orange);background:var(--orange-soft)}
+.v3d .ask-msg{max-width:88%;padding:10px 14px;border-radius:16px;overflow-wrap:anywhere}
+.v3d .ask-msg p{margin:0}.v3d .ask-msg p+p,.v3d .ask-msg ul+p,.v3d .ask-msg p+ul{margin-top:8px}
+.v3d .ask-msg ul{margin:0;padding-left:18px}
+.v3d .ask-msg.user{align-self:flex-end;background:var(--ink);color:#fff;border-bottom-right-radius:6px}
+.v3d .ask-msg.assistant{align-self:flex-start;background:#f6f2ee;border-bottom-left-radius:6px}
+.v3d .ask-msg a{color:var(--orange-deep);font-weight:700}
+.v3d .ask-links{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.v3d .ask-links a{display:block;padding:7px 10px;border-radius:10px;background:#fff;border:1px solid var(--line);text-decoration:none;font-size:13px}
+.v3d .ask-links a:hover{border-color:var(--orange)}
+.v3d .ask-typing{display:flex;gap:4px;padding:14px}
+.v3d .ask-typing i{width:7px;height:7px;border-radius:50%;background:var(--muted);animation:ask-dot 1s infinite ease-in-out}
+.v3d .ask-typing i:nth-child(2){animation-delay:.15s}.v3d .ask-typing i:nth-child(3){animation-delay:.3s}
+@keyframes ask-dot{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
+@media (prefers-reduced-motion:reduce){.v3d .ask-typing i{animation:none;opacity:.6}}
+.v3d .ask-error{margin:0;color:#b42318;font-size:14px}
+.v3d .ask-panel form{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
+.v3d .ask-panel input{flex:1;min-width:0;padding:11px 14px;border:1px solid var(--line);border-radius:999px;font:inherit;font-size:16px;outline:none}
+.v3d .ask-panel input:focus{border-color:var(--orange)}
+.v3d .ask-panel form button{display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;background:var(--orange);color:#fff;cursor:pointer}
+.v3d .ask-panel form button:disabled{opacity:.45;cursor:default}
+.v3d .ask-note{margin:0;padding:0 14px 10px;color:var(--muted);font-size:11px;text-align:center}
+.v3d .ask-note a{color:inherit}
+@media (max-width:520px){.v3d .ask-panel{right:0;bottom:0;width:100vw;height:100dvh;border-radius:0;border:0}}
+
+/* Ask Vikku voice: language picker, mic button and per-answer "Listen". */
+.v3d .ask-panel form .ask-mic{background:#f6f2ee;color:var(--ink)}
+.v3d .ask-panel form .ask-mic.on{background:var(--orange-soft);color:var(--orange-deep);box-shadow:0 0 0 0 rgba(255,106,19,.45);animation:ask-pulse 1.4s infinite}
+@keyframes ask-pulse{70%{box-shadow:0 0 0 10px rgba(255,106,19,0)}100%{box-shadow:0 0 0 0 rgba(255,106,19,0)}}
+@media (prefers-reduced-motion:reduce){.v3d .ask-panel form .ask-mic.on{animation:none}}
+.v3d .ask-lang{flex:none;width:58px;padding:0 6px;border:1px solid var(--line);border-radius:999px;background:#fff;font:inherit;font-size:14px;color:var(--ink);cursor:pointer}
+.v3d .ask-say{display:inline-flex;align-items:center;gap:4px;margin-top:8px;padding:3px 9px;border:1px solid var(--line);border-radius:999px;background:#fff;font:inherit;font-size:12px;color:var(--muted);cursor:pointer}
+.v3d .ask-say:hover{color:var(--ink);border-color:var(--orange)}
+
+/* Ask Vikku's face: blinks, a ring while listening, a soft glow while thinking or speaking. */
+.v3d .ask-avatar{position:relative;flex:none;display:inline-block;border-radius:50%}
+.v3d .ask-avatar svg{display:block;border-radius:50%}
+.v3d .ask-avatar::after{content:"";position:absolute;inset:-3px;border-radius:50%;border:2px solid transparent;transition:border-color .2s}
+.v3d .ask-avatar.listening::after{border-color:var(--orange);animation:ask-pulse 1.4s infinite}
+.v3d .ask-avatar.speaking::after{border-color:rgba(255,106,19,.55)}
+.v3d .ask-avatar.thinking::after{border-color:var(--line);border-top-color:var(--orange);animation:ask-spin 1s linear infinite}
+@keyframes ask-spin{to{transform:rotate(360deg)}}
+.v3d .ask-eyes{transform-origin:50px 48px;animation:ask-blink 4.5s infinite}
+@keyframes ask-blink{0%,93%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@media (prefers-reduced-motion:reduce){.v3d .ask-eyes,.v3d .ask-avatar::after{animation:none}}
+.v3d .ask-fab{padding:6px 18px 6px 6px}
+.v3d .ask-fab .ask-avatar{box-shadow:0 0 0 2px rgba(255,255,255,.15)}
+@media (max-width:720px){.v3d .ask-fab{padding:6px}}
+.v3d .ask-say.on{color:var(--orange-deep);border-color:var(--orange)}
+
+/* Ask Vikku live call */
+.v3d .ask-callbtn{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:999px;background:#16a34a;color:#fff;padding:6px 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.v3d .ask-callbtn:hover{background:#15803d}
+.v3d .ask-callcta{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin:0 0 12px;padding:12px 16px;border:0;border-radius:14px;background:#16a34a;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.v3d .ask-callcta:hover{background:#15803d}
+.v3d .ask-call{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:20px 20px 12px;text-align:center;background:linear-gradient(180deg,#fff 0%,#fff7f1 100%);overflow-y:auto}
+.v3d .ask-call-top{margin:0 0 10px;display:flex;gap:10px;align-items:center;font-size:13px;color:var(--muted)}
+.v3d .ask-call-top span.live{display:inline-flex;align-items:center;gap:6px;color:#16a34a;font-weight:700}
+.v3d .ask-call-top span.live::before{content:"";width:8px;height:8px;border-radius:50%;background:#16a34a;animation:ask-live 1.6s infinite}
+@keyframes ask-live{50%{opacity:.3}}
+.v3d .ask-call-top b{font-family:var(--mono);font-weight:500;color:var(--ink)}
+.v3d .ask-call .ask-avatar::after{inset:-6px;border-width:3px}
+.v3d .ask-call h3{margin:14px 0 0;font-size:22px}
+.v3d .ask-call-status{margin:0;color:var(--muted);font-size:14px}
+.v3d .ask-call-caption{min-height:66px;max-width:320px;margin:10px 0 0;color:var(--ink);font-size:15px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.v3d .ask-call-note{margin:0;color:var(--orange-deep);font-size:13px;font-weight:700}
+.v3d .ask-call-actions{display:flex;gap:20px;align-items:center;margin:14px 0 6px}
+.v3d .ask-call-mute,.v3d .ask-call-end{display:grid;place-items:center;width:60px;height:60px;border:0;border-radius:50%;cursor:pointer}
+.v3d .ask-call-mute{background:#f1ece7;color:var(--ink)}
+.v3d .ask-call-mute.on{background:var(--ink);color:#fff}
+.v3d .ask-call-mute:disabled{opacity:.5;cursor:default}
+.v3d .ask-call-end{background:#dc2626;color:#fff;box-shadow:0 8px 20px rgba(220,38,38,.3)}
+.v3d .ask-call-end:hover{background:#b91c1c}
+.v3d .ask-call-back,.v3d .ask-call-again{display:inline-flex;align-items:center;gap:6px;padding:11px 18px;border-radius:999px;font:inherit;font-weight:700;cursor:pointer}
+.v3d .ask-call-back{border:1px solid var(--line);background:#fff;color:var(--ink)}
+.v3d .ask-call-again{border:0;background:#16a34a;color:#fff}
