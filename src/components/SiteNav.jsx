@@ -7,6 +7,7 @@ import { toolLinks } from './Navbar'
 import { servicePages } from '../data/servicePages'
 import { CASE_STUDIES } from '../data/company'
 import { trackEvent } from '../utils/analytics'
+import AskVikku from './AskVikku'
 import '../pages/home3d.css'
 
 // Shared header for the homepage and the AI service pages (styles live under .v3d in home3d.css).
@@ -80,12 +81,16 @@ export function BookButton({ className = '', short = 'Book a call', location }) 
   )
 }
 
+// Every public page renders this, so the "Ask Vikku" assistant rides along with it.
 export function WhatsAppButton() {
   return (
+    <>
+    <AskVikku />
     <a className="wa" href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_TEXT)}`} target="_blank" rel="noopener noreferrer"
       aria-label="Chat with Vikku Labs on WhatsApp" onClick={() => trackEvent('whatsapp_click', { event_category: 'conversion' })}>
       <MessageCircle size={20} /><span>Chat on WhatsApp</span>
     </a>
+    </>
   )
 }
 
