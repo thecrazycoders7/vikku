@@ -20,6 +20,7 @@ const CaseStudyHarshaFarms  = lazy(() => import('./pages/CaseStudyHarshaFarms'))
 const CaseStudyIronHouse    = lazy(() => import('./pages/CaseStudyIronHouse'))
 const ProductNivasa         = lazy(() => import('./pages/ProductNivasa'))
 const ProductMorsel         = lazy(() => import('./pages/ProductMorsel'))
+const ProductHospital         = lazy(() => import('./pages/ProductHospital'))
 const CaseStudyRestaurant   = lazy(() => import('./pages/CaseStudyRestaurant'))
 const CaseStudySchool       = lazy(() => import('./pages/CaseStudySchool'))
 const Login                 = lazy(() => import('./pages/Login'))
@@ -117,6 +118,7 @@ export default function App() {
               <Route path="/products/harsha-farms"   element={<CaseStudyHarshaFarms />} />
               <Route path="/products/nivasa-ai"      element={<ProductNivasa />} />
               <Route path="/products/morsel"         element={<ProductMorsel />} />
+              <Route path="/products/hospital-management-system"         element={<ProductHospital />} />
               <Route path="/products/restaurant-management-system" element={<CaseStudyRestaurant />} />
               <Route path="/products/school-management-system" element={<CaseStudySchool />} />
               <Route path="/work/jobly-solutions"    element={<CaseStudyJobly />} />

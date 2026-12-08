@@ -27,6 +27,7 @@ const lines = [
   '',
   '## Products',
   link('Vikku AI receptionist for hospitals', '/products/hospital-receptionist', 'answers calls in Telugu, English and Hindi; in testing'),
+  link('Vikku HMS', '/products/hospital-management-system', 'hospital management app for front desk, doctors, wards, pharmacy, lab and billing; prototype, demo on request'),
   link('Nivasa AI', '/products/nivasa-ai', 'AI receptionist and CRM for real estate agencies in Telugu, English and Hindi; demo on request'),
   link('Morsel', '/products/morsel', 'food delivery app with Diner, Kitchen and Rider apps; demo on request'),
   link('Harsha Farms', '/products/harsha-farms', 'dairy subscription and delivery app; pre-launch'),

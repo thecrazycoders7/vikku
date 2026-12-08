@@ -34,6 +34,15 @@ const FORMS = {
     ],
     done: 'Thanks! We’ll send you the live demo link on WhatsApp or email within one working day.',
   },
+  hospital: {
+    product: 'Hospital management system',
+    org: 'Hospital name',
+    roles: ['Owner or director', 'Administrator', 'Doctor', 'IT or operations', 'Other'],
+    size: 'Number of beds',
+    sizes: ['Under 30', '30 to 100', '100 to 300', 'Over 300'],
+    extra: [['current', 'How do you manage patients today?', ['Paper registers', 'Excel', 'Another software', 'Other']]],
+    done: 'Thanks! We’ll send you the app to try within one working day, on WhatsApp or email.',
+  },
   realestate: {
     product: 'Real estate AI receptionist',
     org: 'Agency or builder name',
