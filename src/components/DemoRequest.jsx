@@ -43,6 +43,15 @@ const FORMS = {
     extra: [['current', 'How do you manage patients today?', ['Paper registers', 'Excel', 'Another software', 'Other']]],
     done: 'Thanks! We’ll send you the app to try within one working day, on WhatsApp or email.',
   },
+  pharmacy: {
+    product: 'Pharmacy management system',
+    org: 'Pharmacy name',
+    roles: ['Owner', 'Pharmacist', 'Store manager', 'Other'],
+    size: 'Number of stores',
+    sizes: ['1', '2 to 5', '6 to 20', 'Over 20'],
+    extra: [['current', 'How do you bill and track stock today?', ['Paper registers', 'Excel', 'Another software', 'Other']]],
+    done: 'Thanks! We’ll send you the app to try within one working day, on WhatsApp or email.',
+  },
   realestate: {
     product: 'Real estate AI receptionist',
     org: 'Agency or builder name',
