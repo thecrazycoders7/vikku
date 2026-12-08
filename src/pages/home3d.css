@@ -446,3 +446,12 @@
 .v3d .ask-note{margin:0;padding:0 14px 10px;color:var(--muted);font-size:11px;text-align:center}
 .v3d .ask-note a{color:inherit}
 @media (max-width:520px){.v3d .ask-panel{right:0;bottom:0;width:100vw;height:100dvh;border-radius:0;border:0}}
+
+/* Ask Vikku voice: language picker, mic button and per-answer "Listen". */
+.v3d .ask-panel form .ask-mic{background:#f6f2ee;color:var(--ink)}
+.v3d .ask-panel form .ask-mic.on{background:var(--orange-soft);color:var(--orange-deep);box-shadow:0 0 0 0 rgba(255,106,19,.45);animation:ask-pulse 1.4s infinite}
+@keyframes ask-pulse{70%{box-shadow:0 0 0 10px rgba(255,106,19,0)}100%{box-shadow:0 0 0 0 rgba(255,106,19,0)}}
+@media (prefers-reduced-motion:reduce){.v3d .ask-panel form .ask-mic.on{animation:none}}
+.v3d .ask-lang{flex:none;width:58px;padding:0 6px;border:1px solid var(--line);border-radius:999px;background:#fff;font:inherit;font-size:14px;color:var(--ink);cursor:pointer}
+.v3d .ask-say{display:inline-flex;align-items:center;gap:4px;margin-top:8px;padding:3px 9px;border:1px solid var(--line);border-radius:999px;background:#fff;font:inherit;font-size:12px;color:var(--muted);cursor:pointer}
+.v3d .ask-say:hover{color:var(--ink);border-color:var(--orange)}

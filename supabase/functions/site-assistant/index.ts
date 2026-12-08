@@ -50,7 +50,18 @@ const tokens = (s: string) => (s.toLowerCase().normalize('NFKD').match(/[\p{L}\p
 let cache: { at: number; overview: string; docs: Doc[]; df: Map<string, number>; avg: number } | null = null
 async function knowledge() {
   if (cache && Date.now() - cache.at < 600_000) return cache
-  const { items, overview = '' } = await (await fetch(KNOWLEDGE_URL)).json() as { items: Item[]; overview?: string }
+  let data: { items: Item[]; overview?: string }
+  try {
+    const r = await fetch(KNOWLEDGE_URL)
+    if (!r.ok) throw new Error(`knowledge.json: ${r.status}`)
+    data = await r.json()
+  } catch (e) {
+    if (!cache) throw e
+    console.error('site-assistant: keeping the old knowledge', e) // the site is briefly unreachable
+    cache.at = Date.now()
+    return cache
+  }
+  const { items, overview = '' } = data
   const df = new Map<string, number>()
   const docs = items.map(it => {
     const all = tokens(`${it.page} ${it.page} ${it.heading} ${it.heading} ${it.text}`) // titles count double
