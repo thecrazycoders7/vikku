@@ -283,31 +283,37 @@
 
   <!-- AI service pages -->
   <url>
-    <loc>https://www.vikku.in/ai-agents</loc>
+    <loc>https://www.vikku.in/services</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.vikku.in/services/ai-agents</loc>
     <lastmod>2026-10-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.vikku.in/ai-automation</loc>
+    <loc>https://www.vikku.in/services/ai-automation</loc>
     <lastmod>2026-10-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.vikku.in/ai-integration</loc>
+    <loc>https://www.vikku.in/services/ai-integration</loc>
     <lastmod>2026-10-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.vikku.in/ai-software-development</loc>
+    <loc>https://www.vikku.in/services/ai-software-development</loc>
     <lastmod>2026-10-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.vikku.in/ai-voice-agents</loc>
+    <loc>https://www.vikku.in/services/ai-voice-agents</loc>
     <lastmod>2026-10-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>

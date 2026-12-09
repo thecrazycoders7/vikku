@@ -1,4 +1,5 @@
-// Content for the AI service pages (/ai-agents, /ai-automation, ...), rendered by pages/ServicePage.jsx.
+// Content for the AI service pages (/services/ai-agents, /services/ai-automation, ...), rendered by pages/ServicePage.jsx
+// and listed on pages/Services.jsx. Always link to a service with servicePath(slug).
 // Keep claims honest: no invented results, prices or timelines; experience claims match what Vikku has shipped.
 
 const stack = [
@@ -7,7 +8,7 @@ const stack = [
   { label: 'Engineering', items: 'React, Next.js, TypeScript, Node.js, Python, PostgreSQL, MongoDB, Supabase, AWS, Vercel, Docker, React Native' },
 ]
 
-const commonFaqs = {
+export const commonFaqs = {
   cost: {
     q: 'How much does it cost?',
     a: 'It depends on scope: how many workflows, systems and users are involved, and how much accuracy and oversight the work needs. Every project starts with a free discovery call, and you get a written scope and estimate before anything is built. For a quick ballpark, try our free Project Estimator.',
@@ -36,6 +37,7 @@ export const servicePages = [
     navLabel: 'AI Agents',
     title: 'AI Agent Development Company | Custom AI Agents for Business | Vikku Labs',
     description: 'Vikku Labs builds custom AI agents that answer customers, qualify leads, process documents and update your CRM, with permissions and human oversight built in.',
+    summary: 'Agents that handle inquiries, qualify leads, answer from internal knowledge, process documents and update your CRM, within the permissions and safeguards you set.',
     eyebrow: 'AI agent development',
     h1: ['Custom AI agents that', 'handle real work.'],
     intro: [
@@ -85,6 +87,7 @@ export const servicePages = [
     navLabel: 'AI Automation',
     title: 'AI Automation Agency | Business Process Automation with AI | Vikku Labs',
     description: 'Vikku Labs is an AI automation agency that removes repetitive work: lead handling, onboarding, data entry, documents, reporting and follow-ups across your existing tools.',
+    summary: 'Less manual work in lead management, onboarding, data entry, reporting and follow-ups. Where plain automation is more reliable than AI, we use it.',
     eyebrow: 'AI business automation',
     h1: ['AI automation that removes', 'repetitive work.'],
     intro: [
@@ -134,6 +137,7 @@ export const servicePages = [
     navLabel: 'AI Integration',
     title: 'AI Integration Services | Add AI to Your Apps and Systems | Vikku Labs',
     description: 'Vikku Labs integrates AI into your existing website, app or internal systems: LLM APIs, RAG document search, data extraction, AI reporting and model evaluation.',
+    summary: 'LLM APIs, retrieval (RAG), document Q&A, structured data extraction and model evaluation inside the apps you already run.',
     eyebrow: 'AI integration services',
     h1: ['Add AI to the software', 'you already run.'],
     intro: [
@@ -183,6 +187,7 @@ export const servicePages = [
     navLabel: 'AI Software Development',
     title: 'AI Software Development Company | AI-Powered SaaS and Apps | Vikku Labs',
     description: 'Vikku Labs designs and builds AI-powered software: SaaS platforms, intelligent dashboards, document intelligence and AI-assisted business apps, built to production standard.',
+    summary: 'SaaS platforms, intelligent dashboards, document intelligence, search and AI-assisted portals with AI in the core workflow.',
     eyebrow: 'AI-powered software development',
     h1: ['AI-powered software,', 'built for production.'],
     intro: [
@@ -232,6 +237,7 @@ export const servicePages = [
     navLabel: 'AI Voice Agents',
     title: 'AI Voice Agents and Chatbots for Business | Vikku Labs',
     description: 'Vikku Labs builds AI voice agents and chat assistants for inquiries, appointment scheduling, FAQs, lead qualification and follow-ups, with human escalation built in.',
+    summary: 'Inquiry handling, scheduling, FAQs and follow-ups by voice or chat, with verification and human escalation for sensitive actions.',
     eyebrow: 'AI voice and conversational systems',
     h1: ['Voice and chat assistants', 'your customers can use.'],
     intro: [
@@ -280,3 +286,4 @@ export const servicePages = [
 
 export { stack as serviceStack }
 export const getServicePage = (slug) => servicePages.find(p => p.slug === slug)
+export const servicePath = (slug) => `/services/${slug}`

@@ -3,13 +3,13 @@ import { Link, Navigate } from 'react-router-dom'
 import SiteNav, { BookButton, WhatsAppButton } from '../components/SiteNav'
 import Footer from '../components/Footer'
 import Seo from '../components/Seo'
-import { getServicePage, serviceStack } from '../data/servicePages'
+import { getServicePage, servicePath, serviceStack } from '../data/servicePages'
 import './home3d.css'
 
 const SITE = 'https://www.vikku.in'
 
 function structuredData(page) {
-  const url = `${SITE}/${page.slug}`
+  const url = `${SITE}${servicePath(page.slug)}`
   return {
     '@context': 'https://schema.org',
     '@graph': [
@@ -44,13 +44,13 @@ export default function ServicePage({ slug }) {
 
   return (
     <div className="v3d svc">
-      <Seo title={page.title} description={page.description} canonical={`/${page.slug}`} jsonLd={jsonLd} />
+      <Seo title={page.title} description={page.description} canonical={servicePath(page.slug)} jsonLd={jsonLd} />
       <SiteNav />
       <WhatsAppButton />
 
       <main className="svc-main">
         <header className="svc-hero">
-          <nav className="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span>{page.navLabel}</span></nav>
+          <nav className="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><Link to="/services">Services</Link><span>/</span><span>{page.navLabel}</span></nav>
           <p className="eyebrow">{page.eyebrow}</p>
           <h1>{page.h1[0]} <em>{page.h1[1]}</em></h1>
           {page.intro.map(p => <p key={p.slice(0, 24)} className="lead">{p}</p>)}
@@ -118,7 +118,7 @@ export default function ServicePage({ slug }) {
           <ul className="cards related">
             {page.related.map(r => {
               const rp = getServicePage(r)
-              return <li key={r}><strong><Link to={`/${r}`}>{rp.navLabel}</Link></strong><span>{rp.description}</span></li>
+              return <li key={r}><strong><Link to={servicePath(r)}>{rp.navLabel}</Link></strong><span>{rp.description}</span></li>
             })}
           </ul>
         </section>

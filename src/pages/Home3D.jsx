@@ -78,14 +78,15 @@ export default function Home3D() {
               <p className="eyebrow">AI lab · AI solutions</p>
               <h2>Seven ways we put AI <em>to work</em></h2>
               <ul className="cards">
-                <li><strong>AI agents</strong><span>Agents that handle inquiries, qualify leads, answer from internal knowledge, process documents and update your CRM, within the permissions and safeguards you set.</span><Link className="try" to="/ai-agents">Learn more</Link></li>
-                <li><strong>AI business automation</strong><span>Less manual work in lead management, onboarding, data entry, reporting and follow-ups. Where plain automation is more reliable than AI, we use it.</span><Link className="try" to="/ai-automation">Learn more</Link></li>
-                <li><strong>AI-powered software</strong><span>SaaS platforms, intelligent dashboards, document intelligence, search and AI-assisted portals with AI in the core workflow.</span><Link className="try" to="/ai-software-development">Learn more</Link></li>
-                <li><strong>AI voice and conversation</strong><span>Inquiry handling, scheduling, FAQs and follow-ups by voice or chat, with verification and human escalation for sensitive actions.</span><Link className="try" to="/ai-voice-agents">Learn more</Link></li>
-                <li><strong>AI integration</strong><span>LLM APIs, retrieval (RAG), document Q&amp;A, structured data extraction and model evaluation inside the apps you already run.</span><Link className="try" to="/ai-integration">Learn more</Link></li>
+                <li><strong>AI agents</strong><span>Agents that handle inquiries, qualify leads, answer from internal knowledge, process documents and update your CRM, within the permissions and safeguards you set.</span><Link className="try" to="/services/ai-agents">Learn more</Link></li>
+                <li><strong>AI business automation</strong><span>Less manual work in lead management, onboarding, data entry, reporting and follow-ups. Where plain automation is more reliable than AI, we use it.</span><Link className="try" to="/services/ai-automation">Learn more</Link></li>
+                <li><strong>AI-powered software</strong><span>SaaS platforms, intelligent dashboards, document intelligence, search and AI-assisted portals with AI in the core workflow.</span><Link className="try" to="/services/ai-software-development">Learn more</Link></li>
+                <li><strong>AI voice and conversation</strong><span>Inquiry handling, scheduling, FAQs and follow-ups by voice or chat, with verification and human escalation for sensitive actions.</span><Link className="try" to="/services/ai-voice-agents">Learn more</Link></li>
+                <li><strong>AI integration</strong><span>LLM APIs, retrieval (RAG), document Q&amp;A, structured data extraction and model evaluation inside the apps you already run.</span><Link className="try" to="/services/ai-integration">Learn more</Link></li>
                 <li><strong>Custom software</strong><span>Web apps, dashboards, CRM, HR and staffing platforms, e-commerce, portals, mobile apps, APIs and cloud deployment: the foundation that makes AI reliable.</span></li>
                 <li className="full"><strong>AI product consulting</strong><span>Opportunity assessment, workflow analysis, feasibility, proof of concept, MVP planning, architecture and roadmaps. We understand your requirements before we promise anything.</span></li>
               </ul>
+              <p><Link className="try" to="/services">See all services</Link></p>
             </div>
           </section>
 

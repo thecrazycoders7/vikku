@@ -173,7 +173,7 @@ Anything requiring judgment, anything customer-sensitive, anything irreversible.
 
 > Start where mistakes are cheap and the benefit is obvious. Then build from there.
 
-Want to see what these could save you? Try the free [Business Impact calculator](/tools/business-impact), or read how we approach [AI automation](/ai-automation).`,
+Want to see what these could save you? Try the free [Business Impact calculator](/tools/business-impact), or read how we approach [AI automation](/services/ai-automation).`,
     faqs: [
       { q: 'What should a small business automate first?', a: 'Things customers wait for, like confirmations and reminders, information your team retypes between systems, and alerts for problems found too late, like overdue payments.' },
       { q: 'What should not be automated first?', a: 'Anything that needs judgment, is customer-sensitive or cannot be undone, such as refunds, complaints and cancellations.' },
@@ -231,7 +231,7 @@ Businesses that get this backwards become efficient and unlikeable at the same t
       { q: 'How can automation help with high-stakes decisions?', a: 'By preparing them, such as drafting a refund or gathering customer history, while a person makes and approves the final decision.' },
       { q: 'Why not automate customer apologies?', a: 'Because an instant automated apology signals that nobody cared. Use automation to spot problems quickly, and let a person write the apology.' },
     ],
-    related: { label: 'See how we design human handovers', to: '/ai-agents' },
+    related: { label: 'See how we design human handovers', to: '/services/ai-agents' },
   },
   {
     day: 19, slug: 'how-long-software-takes', category, date,

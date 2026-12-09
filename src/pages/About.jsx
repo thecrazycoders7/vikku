@@ -3,7 +3,7 @@ import SiteNav, { BookButton, WhatsAppButton } from '../components/SiteNav'
 import Footer from '../components/Footer'
 import Seo from '../components/Seo'
 import { FOUNDER, STATS, WHY_VIKKU } from '../data/company'
-import { servicePages } from '../data/servicePages'
+import { servicePages, servicePath } from '../data/servicePages'
 import './home3d.css'
 
 const DESCRIPTION = 'Vikku Labs is an AI agency founded by Harsha Vardhan Reddy Sanikommu. We build AI agents, automation and AI software for businesses in India and the USA.'
@@ -65,7 +65,7 @@ export default function About() {
         <section className="svc-section">
           <h2>What we <em>do</em></h2>
           <ul className="cards">
-            {servicePages.map(s => <li key={s.slug}><strong><Link to={`/${s.slug}`}>{s.navLabel}</Link></strong></li>)}
+            {servicePages.map(s => <li key={s.slug}><strong><Link to={servicePath(s.slug)}>{s.navLabel}</Link></strong></li>)}
           </ul>
         </section>
 

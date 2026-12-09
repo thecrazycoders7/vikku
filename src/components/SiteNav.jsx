@@ -4,7 +4,7 @@ import { ChevronDown, Menu, MessageCircle, X } from 'lucide-react'
 import { useAuth } from '../contexts/AuthContext'
 import { CAL_ATTRS } from '../lib/cal'
 import { toolLinks } from './Navbar'
-import { servicePages } from '../data/servicePages'
+import { servicePages, servicePath } from '../data/servicePages'
 import { CASE_STUDIES } from '../data/company'
 import { trackEvent } from '../utils/analytics'
 import AskVikku from './AskVikku'
@@ -28,8 +28,8 @@ const SERVICE_DESC = {
 // The three menus. Each column is a heading (optional) and its links; `more` is the "see all" link.
 const MENUS = [
   {
-    id: 'services', label: 'Services', more: { label: 'All services', path: '/#services' },
-    columns: [{ items: servicePages.map(({ slug, navLabel }) => ({ label: navLabel, path: `/${slug}`, desc: SERVICE_DESC[slug] })) }],
+    id: 'services', label: 'Services', more: { label: 'All services', path: '/services' },
+    columns: [{ items: servicePages.map(({ slug, navLabel }) => ({ label: navLabel, path: servicePath(slug), desc: SERVICE_DESC[slug] })) }],
   },
   {
     id: 'work', label: 'Work', more: { label: 'All work', path: '/work' },
@@ -66,7 +66,7 @@ const MENUS = [
 
 // Which top-level item the current page belongs to, for the highlight.
 function sectionOf(path) {
-  if (servicePages.some(p => path === `/${p.slug}`)) return 'services'
+  if (path === '/services' || path.startsWith('/services/')) return 'services'
   if (path.startsWith('/products') || path.startsWith('/work')) return 'work'
   if (path.startsWith('/blog') || path.startsWith('/tools')) return 'resources'
   if (path.startsWith('/about')) return 'about'

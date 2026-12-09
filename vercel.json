@@ -1,6 +1,33 @@
 {
   "installCommand": "npm install --legacy-peer-deps",
   "buildCommand": "npm run build:prerender",
+  "redirects": [
+    {
+      "source": "/ai-agents",
+      "destination": "/services/ai-agents",
+      "permanent": true
+    },
+    {
+      "source": "/ai-automation",
+      "destination": "/services/ai-automation",
+      "permanent": true
+    },
+    {
+      "source": "/ai-integration",
+      "destination": "/services/ai-integration",
+      "permanent": true
+    },
+    {
+      "source": "/ai-software-development",
+      "destination": "/services/ai-software-development",
+      "permanent": true
+    },
+    {
+      "source": "/ai-voice-agents",
+      "destination": "/services/ai-voice-agents",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
       "source": "/api/(.*)",
