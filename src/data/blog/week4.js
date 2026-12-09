@@ -332,13 +332,13 @@ Reading it: more enquiries, but slower replies and lower conversion, and money o
 
 > If nobody can produce these four numbers in under ten minutes, that's the real finding.
 
-If your data is scattered across WhatsApp and spreadsheets, start with [the hidden cost of running on WhatsApp](/blog/running-business-on-whatsapp). Getting these numbers automatically is often part of the [custom software](/ai-software-development) we build.`,
+If your data is scattered across WhatsApp and spreadsheets, start with [the hidden cost of running on WhatsApp](/blog/running-business-on-whatsapp). Getting these numbers automatically is often part of the [custom software](/services/ai-software-development) we build.`,
     faqs: [
       { q: 'What metrics should a small business track weekly?', a: 'New enquiries and how many got a reply within a day, the conversion percentage, money owed for more than 30 days, and one operating number specific to your business.' },
       { q: 'Do small businesses need a dashboard?', a: 'Not a big one. Four numbers reviewed every Monday usually tell you more than forty numbers on a dashboard nobody reads.' },
       { q: 'Why track money owed over 30 days?', a: 'Because a business can be profitable on paper and still run out of cash if customers pay late. Watching overdue money weekly catches it early.' },
     ],
-    related: { label: 'See custom reporting and software', to: '/ai-software-development' },
+    related: { label: 'See custom reporting and software', to: '/services/ai-software-development' },
   },
   {
     day: 28, slug: 'build-the-boring-thing-first', category, date,
@@ -388,7 +388,7 @@ For why this matters so much for AI, read [your data is why AI isn't working](/b
       { q: 'Why do AI features fail without good data?', a: 'Because AI answers from the information it has. If customer records, prices or orders are messy, the AI gives confident wrong answers.' },
       { q: 'Is it worth building a CRM before AI?', a: 'Usually yes. A clean customer record saves time on its own and makes any later AI project faster, cheaper and more accurate.' },
     ],
-    related: { label: 'Read about AI integration done right', to: '/ai-integration' },
+    related: { label: 'Read about AI integration done right', to: '/services/ai-integration' },
   },
   {
     day: 29, slug: 'what-to-automate-first-plan', category: 'Perspective', date,

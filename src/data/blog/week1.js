@@ -131,7 +131,7 @@ When you're ready, start small. Our guide to [the first three things to automate
       { q: 'How do I map a business process?', a: 'Write down where each request starts, who handles it in what order, where it is recorded, where it stalls and who owns the result. An hour on paper is usually enough.' },
       { q: 'What happens if you automate a bad process?', a: 'The same problems happen faster and at larger scale, such as collecting bad data or follow-ups that nobody owns, and they are harder to notice because fewer people look at each step.' },
     ],
-    related: { label: 'See how we approach AI automation', to: '/ai-automation' },
+    related: { label: 'See how we approach AI automation', to: '/services/ai-automation' },
   },
   {
     day: 3, slug: 'ai-automation-cost-india', category, date,

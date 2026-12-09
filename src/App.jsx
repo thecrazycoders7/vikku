@@ -60,6 +60,7 @@ const RefundPolicy           = lazy(() => import('./pages/RefundPolicy'))
 const NotificationPreferences = lazy(() => import('./pages/NotificationPreferences'))
 const NotFound               = lazy(() => import('./pages/NotFound'))
 const ServicePage            = lazy(() => import('./pages/ServicePage'))
+const Services               = lazy(() => import('./pages/Services'))
 const AdminDashboard         = lazy(() => import('./pages/admin/AdminDashboard'))
 const AdminToday             = lazy(() => import('./pages/admin/AdminToday'))
 const AdminUsers             = lazy(() => import('./pages/admin/AdminUsers'))
@@ -105,11 +106,12 @@ export default function App() {
           <Suspense fallback={<div className="min-h-screen bg-black" />}>
             <Routes>
               <Route path="/"                        element={<Home3D />} />
-              <Route path="/ai-agents"               element={<ServicePage slug="ai-agents" />} />
-              <Route path="/ai-automation"           element={<ServicePage slug="ai-automation" />} />
-              <Route path="/ai-integration"          element={<ServicePage slug="ai-integration" />} />
-              <Route path="/ai-software-development" element={<ServicePage slug="ai-software-development" />} />
-              <Route path="/ai-voice-agents"         element={<ServicePage slug="ai-voice-agents" />} />
+              <Route path="/services"                element={<Services />} />
+              <Route path="/services/ai-agents" element={<ServicePage slug="ai-agents" />} />
+              <Route path="/services/ai-automation" element={<ServicePage slug="ai-automation" />} />
+              <Route path="/services/ai-integration" element={<ServicePage slug="ai-integration" />} />
+              <Route path="/services/ai-software-development" element={<ServicePage slug="ai-software-development" />} />
+              <Route path="/services/ai-voice-agents" element={<ServicePage slug="ai-voice-agents" />} />
               <Route path="/about"                   element={<About />} />
               <Route path="/work"                    element={<Work />} />
               <Route path="/products"                element={<Products />} />

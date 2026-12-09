@@ -2,12 +2,12 @@ import { useRef, useState } from 'react'
 import { Mail, Instagram } from 'lucide-react'
 import { subscribe, trapProps } from '../lib/signup'
 import { CAL_ATTRS } from '../lib/cal'
-import { servicePages } from '../data/servicePages'
+import { servicePages, servicePath } from '../data/servicePages'
 import { CASE_STUDIES } from '../data/company'
 
 const company = [
   { label: 'About',    href: '/about' },
-  { label: 'Services', href: '/#services' },
+  { label: 'Services', href: '/services' },
   { label: 'Products', href: '/products' },
   { label: 'Blog',     href: '/blog' },
   { label: 'Work',     href: '/work' },
@@ -119,7 +119,7 @@ export default function Footer() {
             <ul className="space-y-3">
               {servicePages.map(({ slug, navLabel }) => (
                 <li key={slug}>
-                  <a href={`/${slug}`} className="text-white text-xs hover:text-white/70 transition-colors">{navLabel}</a>
+                  <a href={servicePath(slug)} className="text-white text-xs hover:text-white/70 transition-colors">{navLabel}</a>
                 </li>
               ))}
             </ul>

@@ -18,7 +18,7 @@ export const toolLinks = [
 ]
 
 const navLinks = [
-  { label: 'Services', href: '#services' },
+  { label: 'Services', href: '/services' },
   {
     label: 'Tools', href: '#tools', footerLabel: 'Explore all free tools', dropdownOnly: true,
     dropdown: toolLinks,

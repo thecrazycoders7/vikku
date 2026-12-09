@@ -119,7 +119,7 @@ This is how we design our own systems, including the [AI hospital receptionist](
       { q: 'Should AI handle refunds and cancellations?', a: 'AI can prepare them, but a person should approve anything irreversible, such as payments, refunds above a limit, cancellations, or legal and medical decisions.' },
       { q: 'How do I keep humans in control of AI?', a: 'Name an owner for each automated process, hand unhappy or high-value customers to a person, and require approval for irreversible actions.' },
     ],
-    related: { label: 'See how our AI agents keep humans in the loop', to: '/ai-agents' },
+    related: { label: 'See how our AI agents keep humans in the loop', to: '/services/ai-agents' },
   },
   {
     day: 10, slug: 'why-chatbots-annoy-customers', category, date,
@@ -175,13 +175,13 @@ Look at these every week:
 
 > The technology is rarely the problem. The preparation is.
 
-Before buying a bot, check whether you need AI at all. Many "chatbot" problems are simple rules problems. See [AI agent or automation: the cheaper answer](/blog/ai-agent-vs-automation). We also build [AI voice and chat agents](/ai-voice-agents) with these handovers built in.`,
+Before buying a bot, check whether you need AI at all. Many "chatbot" problems are simple rules problems. See [AI agent or automation: the cheaper answer](/blog/ai-agent-vs-automation). We also build [AI voice and chat agents](/services/ai-voice-agents) with these handovers built in.`,
     faqs: [
       { q: 'Why do customers hate chatbots?', a: 'Usually because the bot guesses wrong answers, offers no way to reach a person, or does not know the business. Fixing those three is mostly preparation, not technology.' },
       { q: 'How do I make my chatbot better?', a: 'Train it on the real questions customers ask, let it say when it is unsure and hand over, add a visible way to reach a person, and review conversations weekly.' },
       { q: 'Should a chatbot say it is a bot?', a: 'Yes. Telling customers they are talking to an automated assistant builds trust, and it should hand over to a person whenever they ask.' },
     ],
-    related: { label: 'Explore AI voice and chat agents', to: '/ai-voice-agents' },
+    related: { label: 'Explore AI voice and chat agents', to: '/services/ai-voice-agents' },
   },
   {
     day: 11, slug: 'ai-agent-vs-automation', category, date,
@@ -230,13 +230,13 @@ Most business problems are rules problems wearing an AI costume. Often the cheap
 
 > Use rules where rules work. Save AI for genuine mess. A good partner will talk you out of AI at least once.
 
-Learn more about each approach on our [AI automation](/ai-automation) and [AI agents](/ai-agents) pages, or see what automation should cost in [what AI automation actually costs](/blog/ai-automation-cost-india).`,
+Learn more about each approach on our [AI automation](/services/ai-automation) and [AI agents](/services/ai-agents) pages, or see what automation should cost in [what AI automation actually costs](/blog/ai-automation-cost-india).`,
     faqs: [
       { q: 'What is the difference between an AI agent and automation?', a: 'Automation follows fixed rules you set and does the same thing every time. An AI agent interprets messy input, like free text or voice, and decides what to do.' },
       { q: 'When do I need AI instead of automation?', a: 'When the input is messy, such as free-text messages, voice or documents, and the response needs judgment. For structured input with predictable responses, plain automation is cheaper and more reliable.' },
       { q: 'Is AI automation more expensive than normal automation?', a: 'Usually yes. AI has usage-based running costs and needs more testing. Rules-based automation is cheaper to run and behaves the same way every time.' },
     ],
-    related: { label: 'Compare AI automation services', to: '/ai-automation' },
+    related: { label: 'Compare AI automation services', to: '/services/ai-automation' },
   },
   {
     day: 12, slug: 'data-quality-ai', category, date,
@@ -287,13 +287,13 @@ Cleaning data doesn't demo well. Nobody posts a video of a deduplicated customer
 
 > If you do one thing before your first AI project, pick your messiest list of records and clean it. That's the real starting line.
 
-If your records live in spreadsheets, read [Excel is not a system](/blog/excel-is-not-a-system). Getting this foundation right is the first step in our [AI integration](/ai-integration) projects.`,
+If your records live in spreadsheets, read [Excel is not a system](/blog/excel-is-not-a-system). Getting this foundation right is the first step in our [AI integration](/services/ai-integration) projects.`,
     faqs: [
       { q: 'Why do AI projects fail?', a: 'Most often because of messy data: duplicate records, information scattered across WhatsApp and spreadsheets, missing fields and rules that were never written down.' },
       { q: 'How do I prepare my data for AI?', a: 'Pick your most important list, choose a single source of truth, remove duplicates, fill missing fields, standardise formats and write down unwritten rules.' },
       { q: 'How long does data cleanup take?', a: 'A focused first pass on one important list can take about a week. Keeping it clean needs required fields and one person responsible.' },
     ],
-    related: { label: 'See how we approach AI integration', to: '/ai-integration' },
+    related: { label: 'See how we approach AI integration', to: '/services/ai-integration' },
   },
   {
     day: 13, slug: 'cost-of-waiting-on-ai', category, date,

@@ -83,10 +83,10 @@ export const TOOL_SEO = {
 // Build FAQPage structured data from a tool's FAQ block (rich results in Google).
 // "Who it's for / what you get / how it works" and related links, shown with the FAQ on each indexed tool.
 const SERVICE_LINKS = {
-  agents: ['AI agent development', '/ai-agents'],
-  automation: ['AI business automation', '/ai-automation'],
-  integration: ['AI integration', '/ai-integration'],
-  software: ['AI software development', '/ai-software-development'],
+  agents: ['AI agent development', '/services/ai-agents'],
+  automation: ['AI business automation', '/services/ai-automation'],
+  integration: ['AI integration', '/services/ai-integration'],
+  software: ['AI software development', '/services/ai-software-development'],
 }
 const TOOL_LINKS = {
   estimator: ['Project cost estimator', '/tools/project-estimator'],
