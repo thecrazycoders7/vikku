@@ -3,7 +3,7 @@ import { useAuth } from '../../contexts/AuthContext'
 
 // Always-admin base list, merged with any VITE_ADMIN_EMAILS override so these
 // stay admin even if the env var is set.
-const BASE_ADMINS = ['sanikommuharshavardhanreddy6@gmail.com', 'info@vikku.in']
+const BASE_ADMINS = ['sanikommuharshavardhanreddy6@gmail.com', 'info@vikku.in', 'priya@vikku.in']
 const ADMIN_EMAILS = [...BASE_ADMINS, ...(import.meta.env.VITE_ADMIN_EMAILS || '').split(',')]
   .map(e => e.trim().toLowerCase()).filter(Boolean)
 

@@ -2,7 +2,7 @@ import { serve } from 'https://deno.land/std@0.224.0/http/server.ts'
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
 
 // Always-admin base list, merged with any ADMIN_EMAILS secret override.
-const BASE_ADMINS = ['sanikommuharshavardhanreddy6@gmail.com', 'info@vikku.in']
+const BASE_ADMINS = ['sanikommuharshavardhanreddy6@gmail.com', 'info@vikku.in', 'priya@vikku.in']
 const ADMIN_EMAILS = [...BASE_ADMINS, ...(Deno.env.get('ADMIN_EMAILS') || '').split(',')]
   .map(e => e.trim()).filter(Boolean)
 
