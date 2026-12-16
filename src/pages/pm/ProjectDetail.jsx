@@ -352,6 +352,7 @@ export default function ProjectDetail() {
       {showInviteModal && (
         <InviteMemberModal
           projectId={project.id}
+          inviteToken={project.invite_token}
           projectName={project.name}
           ownerUserId={project.user_id}
           onClose={() => setShowInviteModal(false)}
@@ -783,6 +784,7 @@ export default function ProjectDetail() {
             <div className="glass rounded-2xl p-5">
               <MembersPanel
                 projectId={project.id}
+                inviteToken={project.invite_token}
                 ownerUserId={project.user_id}
                 currentUserId={user?.id}
               />

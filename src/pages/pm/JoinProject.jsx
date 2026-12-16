@@ -2,62 +2,43 @@ import { useEffect, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { Search, AlertTriangle, CheckCircle, Users, Lock } from 'lucide-react'
 import { useAuth } from '../../contexts/AuthContext'
-import { getProject, getProjectMembers, joinProject, getProjectMemberLimit } from '../../lib/pmService'
+import { joinByInvite } from '../../lib/pmService'
 import { notifyMemberJoined } from '../../lib/notificationService'
 
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
+
 export default function JoinProject() {
-  const { projectId } = useParams()
+  const { token } = useParams()
   const { user, loading } = useAuth()
   const navigate = useNavigate()
-  const [status, setStatus] = useState('loading') // loading | joining | already | done | error | notfound | full
+  const [status, setStatus] = useState('loading') // loading | already | done | error | notfound | full
   const [project, setProject] = useState(null)
   const [errorMsg, setErrorMsg] = useState('')
 
   useEffect(() => {
     if (loading) return
     if (!user) {
-      // Redirect to signup, come back after auth
-      navigate(`/signup?next=/pm/join/${projectId}`)
+      // Sign up (or in), then come back here
+      navigate(`/signup?next=/pm/join/${token}`)
       return
     }
     join()
   }, [user, loading])
 
   async function join() {
+    if (!UUID_RE.test(token || '')) { setStatus('notfound'); return }
     try {
-      const p = await getProject(projectId)
-      if (!p) { setStatus('notfound'); return }
-      setProject(p)
-
-      // Owner doesn't need to join their own project
-      if (p.user_id === user.id) {
-        navigate(`/pm/projects/${p.slug || p.id}`)
-        return
+      const r = await joinByInvite(token)
+      const open = () => navigate(`/pm/projects/${r.slug || r.id}`)
+      setProject(r)
+      if (r?.status === 'owner') return open()
+      if (r?.status === 'already') { setStatus('already'); setTimeout(open, 1500); return }
+      if (r?.status === 'full') { setStatus('full'); return }
+      if (r?.status === 'joined') {
+        notifyMemberJoined({ projectId: r.id, joinerName: user.email?.split('@')[0] })
+        setStatus('done'); setTimeout(open, 1500); return
       }
-
-      // Check if already a member
-      const members = await getProjectMembers(projectId)
-      const alreadyMember = members.some((m) => m.user_id === user.id)
-      if (alreadyMember) {
-        setStatus('already')
-        setTimeout(() => navigate(`/pm/projects/${p.slug || p.id}`), 1500)
-        return
-      }
-
-      // Check member limit using SECURITY DEFINER RPC (bypasses RLS so joiner
-      // can read the owner's plan without the cross-user read being blocked).
-      const { limit } = await getProjectMemberLimit(projectId)
-      // members.length = rows in pm_project_members (excludes owner), +1 accounts for owner
-      if (limit !== Infinity && members.length + 1 >= limit) {
-        setStatus('full')
-        return
-      }
-
-      setStatus('joining')
-      await joinProject(projectId, user.id, user.email)
-      notifyMemberJoined({ projectId, joinerName: user.email?.split('@')[0] })
-      setStatus('done')
-      setTimeout(() => navigate(`/pm/projects/${p.slug || p.id}`), 1500)
+      setStatus('notfound')
     } catch (err) {
       setErrorMsg(err.message || 'Something went wrong')
       setStatus('error')
@@ -91,7 +72,7 @@ export default function JoinProject() {
             <Search size={24} className="text-white/40" />
           </div>
           <h2 className="text-lg font-semibold text-white mb-2">Project not found</h2>
-          <p className="text-sm text-white/40 mb-6">This invite link may be invalid or the project was deleted.</p>
+          <p className="text-sm text-white/40 mb-6">This invite link is invalid or out of date, or the project was deleted. Ask the project owner for a new link.</p>
           <button onClick={() => navigate('/pm/dashboard')} className="bg-white text-black font-semibold text-sm px-5 py-2.5 rounded-xl hover:bg-white/90 transition-colors">
             Go to Dashboard
           </button>
@@ -158,7 +139,8 @@ export default function JoinProject() {
 function Screen({ children }) {
   return (
     <div className="min-h-screen bg-black flex items-center justify-center p-4">
-      <div className="bg-zinc-900 border border-white/10 rounded-2xl p-10 max-w-sm w-full">
+      {/* glass follows the PM light/dark theme; a fixed dark card hid the light theme's dark headings */}
+      <div className="glass rounded-2xl p-10 max-w-sm w-full">
         {children}
       </div>
     </div>
