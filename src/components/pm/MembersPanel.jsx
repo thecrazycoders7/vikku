@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Users, Copy, Check, X, Link, Lock } from 'lucide-react'
-import { getProjectMembers, removeProjectMember, getProjectMemberLimit } from '../../lib/pmService'
+import { inviteUrl, getProjectMembers, removeProjectMember, getProjectMemberLimit } from '../../lib/pmService'
 
 const FREE_LIMIT = 3
 // The RPC encodes "unlimited" as int4 max since JSON has no Infinity
@@ -13,14 +13,14 @@ const ROLE_STYLES = {
   viewer: 'text-white/30',
 }
 
-export default function MembersPanel({ projectId, ownerUserId, currentUserId }) {
+export default function MembersPanel({ projectId, inviteToken, ownerUserId, currentUserId }) {
   const [members, setMembers] = useState([])
   const [copied, setCopied] = useState(false)
   const [loading, setLoading] = useState(true)
   const [limit, setLimit] = useState(FREE_LIMIT)
 
   const isOwner = currentUserId === ownerUserId
-  const joinUrl = `${window.location.origin}/pm/join/${projectId}`
+  const joinUrl = inviteUrl(inviteToken)
   const total = members.length + 1 // +1 for owner
   const atLimit = total >= limit
 

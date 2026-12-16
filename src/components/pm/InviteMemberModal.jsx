@@ -1,20 +1,20 @@
 import { useEffect, useState } from 'react'
 import { X, Users, Copy, Check, Link, Lock, Loader2 } from 'lucide-react'
-import { getProjectMembers, getProjectMemberLimit } from '../../lib/pmService'
+import { inviteUrl, getProjectMembers, getProjectMemberLimit } from '../../lib/pmService'
 import useLockBodyScroll from '../../hooks/useLockBodyScroll'
 
 const FREE_LIMIT = 3
 // The RPC encodes "unlimited" as int4 max since JSON has no Infinity
 const normalizeLimit = (n) => (n >= 2147483647 ? Infinity : n)
 
-export default function InviteMemberModal({ projectId, projectName, onClose }) {
+export default function InviteMemberModal({ projectId, inviteToken, projectName, onClose }) {
   useLockBodyScroll()
   const [copied, setCopied] = useState(false)
   const [loading, setLoading] = useState(true)
   const [memberCount, setMemberCount] = useState(0)
   const [limit, setLimit] = useState(FREE_LIMIT)
 
-  const joinUrl = `${window.location.origin}/pm/join/${projectId}`
+  const joinUrl = inviteUrl(inviteToken)
   const total = memberCount + 1 // +1 for owner
   const remaining = limit === Infinity ? Infinity : limit - total
   const atLimit = remaining <= 0

@@ -165,7 +165,7 @@ export default function App() {
               <Route path="/pm/projects/new"            element={<NewProject />} />
               <Route path="/pm/projects/:id"            element={<ProjectDetail />} />
               <Route path="/pm/share/:token"            element={<ClientView />} />
-              <Route path="/pm/join/:projectId"         element={<JoinProject />} />
+              <Route path="/pm/join/:token"             element={<JoinProject />} />
               <Route path="/pm/refer"                       element={<ReferralPage />} />
               <Route path="/pm/projects/:id/invoice"    element={<InvoiceGenerator />} />
               <Route path="/showcase/:token"            element={<PublicShowcase />} />

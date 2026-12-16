@@ -303,16 +303,18 @@ export async function getProjectMembers(projectId) {
   }
 }
 
-export async function joinProject(projectId, userId, email, role = 'member') {
+// Joins the signed-in user via an invite link's token. The database checks the link, the member
+// limit and existing membership (pm_join_by_invite): an invitee can't read the project before joining.
+// Returns { status: 'notfound' | 'owner' | 'already' | 'full' | 'joined', id, slug, name }.
+export async function joinByInvite(token) {
   if (!supabase) throw new Error('Database not configured')
-  const { data, error } = await supabase
-    .from('pm_project_members')
-    .insert({ project_id: projectId, user_id: userId, email, role })
-    .select()
-    .single()
+  const { data, error } = await supabase.rpc('pm_join_by_invite', { p_token: token })
   if (error) throw error
   return data
 }
+
+// Empty until the 20261216_pm_invite_links.sql migration has given the project an invite_token.
+export const inviteUrl = (token) => (token ? `${window.location.origin}/pm/join/${token}` : '')
 
 export async function removeProjectMember(memberId) {
   if (!supabase) throw new Error('Database not configured')
